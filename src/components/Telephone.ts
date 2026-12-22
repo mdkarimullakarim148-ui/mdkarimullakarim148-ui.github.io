@@ -16,7 +16,7 @@ export interface Telephone {
   hover(on: boolean): void;
 }
 
-interface Layout {
+export interface Layout {
   /** Where the cord meets the handset at rest, as a share of the screen */
   x: number;
   y: number;

@@ -541,6 +541,17 @@
   pointer-events: none;
   z-index: 2;
 }
+.bk-phone-pic {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  transform-origin: 60% 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .bk-phone-shadow {
   position: absolute;
   top: 0;
@@ -693,7 +704,7 @@
 }
 
 /* Reduced motion: the call block sits under the cover */
-.is-static :is(.bk-phone, .bk-phone-shadow, .bk-rings, .bk-phone-hit) {
+.is-static :is(.bk-phone, .bk-phone-pic, .bk-phone-shadow, .bk-rings, .bk-phone-hit) {
   display: none;
 }
 .scene-book.is-static {

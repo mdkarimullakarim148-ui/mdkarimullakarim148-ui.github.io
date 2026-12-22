@@ -391,12 +391,30 @@ export function initSceneBook(): SceneConfig[] {
       // Load the 3D while the films are still falling, in a quiet moment, so the scroll never stalls
       loading = true;
       const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 200));
-      import('../components/Telephone').then(({ createTelephone }) =>
-        idle(() => {
-          phone = createTelephone(canvas, phoneLayout, placeExtras);
+      // Some browsers block 3D, or take it away when memory is short: then a picture of it hangs there
+      const usePicture = () =>
+        import('../components/TelephonePicture').then(({ createTelephonePicture }) => {
+          phone?.set({ drop: 0, ring: 0, visible: false });
+          phone = createTelephonePicture(canvas, phoneLayout, placeExtras);
           syncPhone();
-        })
-      );
+        });
+      canvas.addEventListener('webglcontextlost', usePicture, { once: true });
+      import('../components/Telephone')
+        .then(
+          ({ createTelephone }) =>
+            new Promise<void>((done, fail) =>
+              idle(() => {
+                try {
+                  phone = createTelephone(canvas, phoneLayout, placeExtras);
+                  syncPhone();
+                  done();
+                } catch (e) {
+                  fail(e);
+                }
+              })
+            )
+        )
+        .catch(usePicture);
     }
     const ring = Math.max(call.ring, t > at(0.62) ? ringLoop() : 0);
     phone?.set({ drop: call.drop, ring, visible });

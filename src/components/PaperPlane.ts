@@ -104,7 +104,7 @@ export function initPaperPlane(): void {
         render(last);
       });
       render(last);
-    });
+    }).catch(() => undefined); // no 3D here: the CSS plane keeps flying
   }
 
   // The About text arrives like a layout being built: headline, words, then the lines and chips
@@ -312,6 +312,7 @@ export function initPaperPlane(): void {
     // Light from the upper left: the wing that banks away from it darkens
     wl.style.setProperty('--shade', ((0.03 + Math.max(0, f.b) / 140 + (d / D) * 0.05) * (1 - m)).toFixed(3));
     wr.style.setProperty('--shade', ((0.1 + Math.max(0, -f.b) / 140 + (d / D) * 0.08) * (1 - m)).toFixed(3));
+    body.style.setProperty('--stripes', Math.max(0, 1 - m * 2.5).toFixed(3));
     creases.style.opacity = String(m);
     sheet.style.opacity = String(m > 0.98 ? 1 : 0);
     content.progress(f.c);
