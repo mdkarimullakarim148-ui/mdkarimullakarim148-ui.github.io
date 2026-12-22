@@ -298,6 +298,7 @@ export function createTelephone(canvas: HTMLCanvasElement, layout: () => Layout,
   let vh = 0;
   let worldH = 0;
   const resize = () => {
+    if (vw && !canvas.clientWidth) return; // the scene is out of the page just now
     vw = canvas.clientWidth;
     vh = canvas.clientHeight;
     renderer.setSize(vw, vh, false);

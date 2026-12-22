@@ -30,6 +30,7 @@ export interface PlaneModel {
   set(state: PlaneState): void;
 }
 
+const TEX = window.innerWidth < 769 ? 512 : 1024; // paper texture width; phones have less memory
 const PERSPECTIVE = 1200; // the CSS perspective of .pp-layer
 const KEEL = 0.4; // share of each half of the sheet that folds down into the keel
 const HALF = 0.34; // half the width of the folded plane, in plane lengths
@@ -52,7 +53,7 @@ const fibres = (g: CanvasRenderingContext2D, w: number, h: number, tint: string)
  * which ends up along the wing tips and the tail. The back of the sheet is royal blue.
  */
 function paperTexture(aspect: number, sheetW: number, back: boolean): THREE.CanvasTexture {
-  const w = 1024;
+  const w = TEX;
   const h = Math.round(w * aspect);
   const px = w / sheetW; // texture px per sheet px
   const c = document.createElement('canvas');
@@ -123,7 +124,7 @@ function paperTexture(aspect: number, sheetW: number, back: boolean): THREE.Canv
  * out as the sheet opens, leaving the thin border of the letter.
  */
 function stripeTexture(aspect: number): THREE.CanvasTexture {
-  const w = 1024;
+  const w = TEX;
   const h = Math.round(w * aspect);
   const c = document.createElement('canvas');
   c.width = w;
@@ -136,8 +137,9 @@ function stripeTexture(aspect: number): THREE.CanvasTexture {
   g.rect(w - edge, 0, edge, h);
   g.rect(0, h - tail, w, tail);
   g.clip();
-  const per = 112;
-  const parts: [string, number][] = [['#c4121a', 38], ['#ffffff', 18], ['#17368c', 38], ['#ffffff', 18]];
+  const u = w / 1024;
+  const per = 112 * u;
+  const parts: [string, number][] = [['#c4121a', 38 * u], ['#ffffff', 18 * u], ['#17368c', 38 * u], ['#ffffff', 18 * u]];
   for (let x = -h - per; x < w + h; x += per) {
     let o = 0;
     parts.forEach(([col, pw]) => {

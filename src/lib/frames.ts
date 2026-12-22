@@ -13,9 +13,10 @@ export interface FrameLayer {
 }
 
 /** With `together`, a frame is drawn only once every layer has it, so layers never show different moments. */
-export function createFramePlayer(layers: FrameLayer[], count: number, size: [number, number], step = 1, together = false) {
+export function createFramePlayer(layers: FrameLayer[], count: number, size: [number, number], step = 1, together = false, ahead = 6) {
   const sizes = layers.map((l) => l.size ?? size);
-  const keep = 6 * step;
+  const keep = ahead * step;
+  let wanted = new Set<string>();
   const snap = (f: number) => Math.min(count - 1, Math.max(0, Math.round(f / step) * step));
   const blobs = new Map<string, Promise<Blob>>();
   const ready = new Map<string, ImageBitmap>();
@@ -52,7 +53,7 @@ export function createFramePlayer(layers: FrameLayer[], count: number, size: [nu
   };
 
   const decodeAround = () => {
-    const wanted = new Set<string>();
+    wanted = new Set<string>();
     for (let d = 0; d <= keep; d += step) {
       for (const f of d ? [current + d, current - d] : [current]) {
         if (f < 0 || f >= count) continue;
@@ -64,8 +65,14 @@ export function createFramePlayer(layers: FrameLayer[], count: number, size: [nu
           if (ready.has(url) || pending.has(url)) return;
           pending.add(url);
           fetchBlob(url)
-            .then((b) => createImageBitmap(b, { resizeWidth: w, resizeHeight: h }))
+            // A fast scroll may have moved on already: do not decode what nobody will see
+            .then((b) => (wanted.has(url) ? createImageBitmap(b, { resizeWidth: w, resizeHeight: h }) : null))
             .then((bitmap) => {
+              if (!bitmap) return;
+              if (!wanted.has(url)) {
+                bitmap.close();
+                return;
+              }
               ready.set(url, bitmap);
               paint();
             })
@@ -88,6 +95,13 @@ export function createFramePlayer(layers: FrameLayer[], count: number, size: [nu
       current = f;
       decodeAround();
       paint();
+    },
+    /** Let go of the decoded frames; the next show() brings them back */
+    release() {
+      wanted.clear();
+      ready.forEach((bitmap) => bitmap.close());
+      ready.clear();
+      current = -1;
     },
     /** Download everything ahead of time, without decoding */
     preload() {

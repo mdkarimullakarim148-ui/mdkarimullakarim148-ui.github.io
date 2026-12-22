@@ -297,6 +297,9 @@ export function initSceneBook(): SceneConfig[] {
     spineBar.style.visibility = L < 0.5 ? 'hidden' : 'visible';
     spineBar.style.transform = `rotateY(${Math.atan2(-ez, ex) / deg}deg) scaleX(${L / ZF})`;
     scene.style.setProperty('--g', `${book.gap}px`);
+    // Shut: nothing inside can be seen, so it is not drawn. Safari sorts these thin layers by
+    // depth less exactly and showed the pages and films on top of the cover.
+    scene.classList.toggle('is-shut', book.cover > 0.97);
   };
 
   const draw = () => {

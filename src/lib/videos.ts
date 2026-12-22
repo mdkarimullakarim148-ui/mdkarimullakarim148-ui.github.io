@@ -12,7 +12,7 @@ export function initVideos(): void {
   // Every loaded video holds a decoder and memory. Scrolling the site up and down loads them all,
   // and past a point the browser starts drawing some of them black, so the ones left behind are
   // unloaded again (their poster comes back) and only the most recent few stay ready.
-  const cap = limit + 3;
+  const cap = limit + (limit > 3 ? 3 : 1);
   const loaded = new Map<HTMLVideoElement, number>(); // video -> last time it was wanted
   const load = (v: HTMLVideoElement) => {
     loaded.set(v, performance.now());

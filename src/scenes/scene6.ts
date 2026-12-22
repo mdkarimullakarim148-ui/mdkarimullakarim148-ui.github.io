@@ -121,11 +121,17 @@ export function initScene6(): SceneConfig[] {
   const nearZ = depthOfField * (mobile ? 0.36 : 0.3) + period; // nearest the strip ever comes
   const farZ = -depthOfField * 4.5;
   const planLength = nearZ - period - farZ;
-  plan.style.height = `${planLength / unit}px`;
+  // The road is a very long surface. On a phone it is laid out at half size and scaled up, a
+  // quarter of the memory for a drawing this soft.
+  const shrink = mobile ? 2 : 1;
+  plan.style.height = `${planLength / unit / shrink}px`;
+  plan.style.width = `${1200 / shrink}px`;
+  plan.style.marginLeft = `${-600 / shrink}px`;
+  plan.style.backgroundSize = `${1200 / shrink}px ${560 / shrink}px`;
   const slideGround = () => {
     // Where the plan would be if it travelled with the camera, folded into one repeat
     const phase = ((((depthOfField + view.cam - (nearZ - period)) % period) + period) % period);
-    plan.style.transform = `translate3d(0,${ground}px,${(farZ + phase).toFixed(1)}px) rotateX(90deg) scale(${unit})`;
+    plan.style.transform = `translate3d(0,${ground}px,${(farZ + phase).toFixed(1)}px) rotateX(90deg) scale(${unit * shrink})`;
   };
 
   // --- The hero starts exactly where the "i create" slide left its phone ---

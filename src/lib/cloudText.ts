@@ -85,9 +85,16 @@ export function renderCloudText(host: HTMLElement): void {
   pass('142,178,208', 0.4, 0.05, 0.085, 0.026, 0.7); // shade underneath
   // Soft solid core: keeps the letters readable and stops the puffs looking like separate balls
   ctx.globalAlpha = 1;
-  ctx.filter = `blur(${SIZE * 0.012}px) brightness(0) invert(1)`;
+  // The letters are painted white and softened with a white shadow: Safari has no canvas filters,
+  // and without one the core stayed black
+  m.globalCompositeOperation = 'source-in';
+  m.fillStyle = '#fff';
+  m.fillRect(0, 0, w, h);
+  ctx.shadowColor = '#fff';
+  ctx.shadowBlur = SIZE * 0.024;
   ctx.drawImage(mask, 0, 0);
-  ctx.filter = 'none';
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
   pass('232,240,247', 0.5, 0.035, 0.07, 0.006, 0.8); // body
   pass('255,255,255', 0.75, 0.03, 0.06, -0.01, 0.7); // light from above
   pass('190,210,228', 0.3, 0.03, 0.06, 0.022, 0.12); // small folds

@@ -153,6 +153,19 @@ export function buildStage(configs: SceneConfig[], onNav: (isDark: boolean) => v
     cursor = end;
   });
   total = cursor;
+
+  // Work every tween out once while all scenes still have a layout, because scenes far from view
+  // are taken out of the page below and could not be measured later
+  master.progress(1, true).progress(0, true);
+  // A hidden scene still holds its pictures and layers in memory. All of them together were more
+  // than an iPhone allows a page, and it closed the site. Only the scenes near view stay laid out.
+  const NEAR = 0.4; // screens
+  const park = (t: number) =>
+    scenes.forEach((s) => {
+      const far = t < s.start - NEAR || t > s.start + s.length + NEAR;
+      s.el.classList.toggle('is-parked', far && s.el.style.visibility === 'hidden');
+    });
+  park(0);
   track.style.height = `calc(${total} * 100svh + 100svh)`;
 
   trigger = ScrollTrigger.create({
@@ -172,6 +185,7 @@ export function buildStage(configs: SceneConfig[], onNav: (isDark: boolean) => v
   let wasDark: boolean | null = null;
   master.eventCallback('onUpdate', () => {
     const t = master.time();
+    park(t);
     stageListeners.forEach((cb) => cb(t));
     const scene = [...scenes].reverse().find((s) => t >= s.start) ?? scenes[0];
     const dark = scene.navDark?.((t - scene.start) / scene.length) ?? false;

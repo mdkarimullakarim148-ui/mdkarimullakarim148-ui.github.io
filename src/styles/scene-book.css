@@ -271,6 +271,10 @@
   backface-visibility: hidden;
 }
 
+.scene-book.is-shut :is(.bk-tile, .bk-leaf, .bk-lf, .bk-lpage, .bk-page) {
+  visibility: hidden !important;
+}
+
 /* Cover: royal blue cloth, cream type, a yellow WhatsApp button */
 .bk-cover {
   container-type: inline-size;

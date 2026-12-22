@@ -105,7 +105,14 @@ export function initPaperPlane(): void {
   let model: import('./PlaneModel').PlaneModel | null = null;
   if (!reduced) {
     import('./PlaneModel').then(({ createPlaneModel }) => {
-      model = createPlaneModel(layer.querySelector<HTMLCanvasElement>('.pp-gl')!, SH / SW, SW);
+      const gl = layer.querySelector<HTMLCanvasElement>('.pp-gl')!;
+      model = createPlaneModel(gl, SH / SW, SW);
+      // A phone short of memory may take the 3D away: carry on with the CSS plane
+      gl.addEventListener('webglcontextlost', () => {
+        model = null;
+        gl.style.visibility = 'hidden';
+        render(last);
+      });
       render(last);
     });
   }
@@ -290,6 +297,7 @@ export function initPaperPlane(): void {
     trailCtx.fill();
   };
   const D = 38; // wing angle in flight
+  const SHADOW = 8; // the shadow is laid out this many times smaller (plane.css): blurring it full size took 400 MB
   let last = 0;
   const render = (t: number) => {
     last = t;
@@ -341,11 +349,11 @@ export function initPaperPlane(): void {
 
     const lift = f.h;
     const shadowX = is3d ? lerp((L * 0.46) / SW, S, m) : sx * Math.cos((d * Math.PI) / 180) * 0.98;
-    shadow.style.transform = `translate3d(${lift * 26}px, ${lift * 46}px, -6px) rotate(${f.r}deg) scale(${shadowX}, ${sy * 0.96})`;
+    shadow.style.transform = `translate3d(${lift * 26}px, ${lift * 46}px, -6px) rotate(${f.r}deg) scale(${shadowX * SHADOW}, ${sy * 0.96 * SHADOW})`;
     // High in the air the shadow is faint and far; it firms up only as the plane comes down
     shadow.style.opacity = String(is3d ? 0.05 + (1 - lift) * 0.2 : 0.16 + (1 - lift) * 0.14);
-    shadowShape.style.clipPath = `polygon(${48.5 - 48.5 * m}% 0%, ${51.5 + 48.5 * m}% 0%, 100% 100%, 0% 100%)`;
-    shadowShape.style.filter = `blur(${(4 + lift * (is3d ? 18 : 10)) / Math.max(sy, 0.05)}px)`;
+    shadowShape.style.setProperty('--clip', `polygon(${48.5 - 48.5 * m}% 0%, ${51.5 + 48.5 * m}% 0%, 100% 100%, 0% 100%)`);
+    shadowShape.style.filter = `blur(${(4 + lift * (is3d ? 18 : 10)) / Math.max(sy, 0.05) / SHADOW}px)`;
     bob.classList.toggle('is-still', u > 0.02 || f.h < 0.1);
     layer.classList.toggle('is-hidden', reduced && f.c < 0.01);
   };

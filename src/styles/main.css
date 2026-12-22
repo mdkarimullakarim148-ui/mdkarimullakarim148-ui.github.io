@@ -154,6 +154,9 @@ a {
   overflow: hidden;
   /* buildStage() hides every scene that is not on screen */
 }
+.scene.is-parked {
+  display: none;
+}
 
 .sr-only {
   position: absolute;

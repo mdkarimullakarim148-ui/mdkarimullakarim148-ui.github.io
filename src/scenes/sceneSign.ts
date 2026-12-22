@@ -121,7 +121,8 @@ export function initSceneSign(): SceneConfig[] {
     SIGN_TRACK.length,
     mobile ? [1280, 720] : [1920, 1080],
     1,
-    true
+    true,
+    mobile ? 2 : 6
   );
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -142,6 +143,12 @@ export function initSceneSign(): SceneConfig[] {
     gsap.ticker.remove(warm);
   };
   gsap.ticker.add(warm);
+  let parked = true;
+  gsap.ticker.add(() => {
+    const now = scene.classList.contains('is-parked');
+    if (now && !parked) player.release();
+    parked = now;
+  });
 
   const tl = gsap.timeline();
 

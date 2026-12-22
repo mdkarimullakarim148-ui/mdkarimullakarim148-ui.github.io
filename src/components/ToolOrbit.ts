@@ -65,6 +65,7 @@ export function initToolOrbit(scene: HTMLElement, me: HTMLElement): void {
   let baseY = 0;
   let photoH = 0;
   const measure = () => {
+    if (!me.offsetWidth) return; // the scene is out of the page just now
     photoW = me.offsetWidth;
     photoH = me.offsetHeight;
     baseX = me.offsetLeft + photoW / 2;

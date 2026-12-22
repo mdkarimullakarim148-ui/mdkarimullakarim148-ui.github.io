@@ -36,6 +36,13 @@
   height: var(--sh);
   transform-origin: 50% 50%;
 }
+/* An eighth of the sheet, scaled back up in PaperPlane.ts, so the blur stays cheap */
+.pp-shadow {
+  top: calc(var(--sh) / -16);
+  left: calc(var(--sw) / -16);
+  width: calc(var(--sw) / 8);
+  height: calc(var(--sh) / 8);
+}
 .pp-body {
   transform-style: preserve-3d;
 }
@@ -74,10 +81,16 @@
 .pp-shadow {
   transform-style: flat;
 }
-.pp-shadow i {
+.pp-shadow i,
+.pp-shadow i::before {
   position: absolute;
   inset: 0;
+}
+/* Cut on the inside, blurred on the outside: on one element the cut would come last and stay sharp */
+.pp-shadow i::before {
+  content: '';
   background: #0a1430;
+  clip-path: var(--clip);
 }
 
 /* The flat sheet */
