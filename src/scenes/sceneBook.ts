@@ -395,11 +395,31 @@ export function initSceneBook(): SceneConfig[] {
         })
       );
     }
-    phone?.set({ drop: call.drop, ring: call.ring, visible });
+    const ring = Math.max(call.ring, t > at(0.62) ? ringLoop() : 0);
+    phone?.set({ drop: call.drop, ring, visible });
     shadow.style.opacity = String(0.55 * call.drop);
-    rings.style.setProperty('--ring', call.ring.toFixed(3));
+    rings.style.setProperty('--ring', ring.toFixed(3));
     scene.classList.toggle('is-call', t > at(0.45));
   };
+  // Once the number is up, the telephone keeps ringing: a burst of about a second and a half,
+  // then a quiet pause, like a real phone. It goes quiet while the visitor points at it.
+  const RING_ON = 1.5;
+  const RING_EVERY = 4;
+  let pointing = false;
+  const ringLoop = () => {
+    if (pointing) return 0;
+    const s = (performance.now() / 1000) % RING_EVERY;
+    if (s > RING_ON) return 0;
+    return Math.min(1, s / 0.12, (RING_ON - s) / 0.25);
+  };
+  // The scroll only redraws when it moves, so the ringing needs its own clock while the call is up
+  gsap.ticker.add(() => {
+    if (scene.classList.contains('is-call') && scene.style.visibility !== 'hidden') syncPhone();
+  });
+  [hit, callEl].forEach((el) => {
+    el.addEventListener('mouseenter', () => (pointing = true));
+    el.addEventListener('mouseleave', () => (pointing = false));
+  });
   hit.addEventListener('mouseenter', () => phone?.hover(true));
   hit.addEventListener('mouseleave', () => phone?.hover(false));
   const num = callEl.querySelector<HTMLElement>('.bk-call__num')!;

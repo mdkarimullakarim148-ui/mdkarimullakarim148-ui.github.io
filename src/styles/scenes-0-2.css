@@ -39,13 +39,52 @@
 }
 
 .scene-0__title {
-  font-family: var(--f-sans);
-  font-size: clamp(18px, 2.2vw, 28px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
   color: var(--c-white);
   text-align: center;
   will-change: transform, opacity, filter;
+}
+/* The first screen says who, what, and where to see it */
+.s0-id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6svh;
+}
+.s0-name {
+  margin: 0;
+  font: 400 clamp(56px, 9.4vw, 168px) / 0.9 var(--f-serif);
+  letter-spacing: -0.03em;
+}
+.s0-role {
+  margin: 0.9em 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font: 500 clamp(17px, 1.6vw, 24px) / 1.3 var(--f-sans);
+  letter-spacing: -0.01em;
+}
+.s0-cta {
+  margin-top: clamp(26px, 4.4svh, 44px);
+  padding: 0.95em 2.1em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-yellow);
+  color: #111;
+  font: 600 clamp(16px, 1.25vw, 19px) / 1 var(--f-sans);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.25s, scale 0.25s;
+}
+@media (hover: hover) {
+  .s0-cta:hover {
+    background: #ffe45c;
+    scale: 1.04;
+  }
+}
+@media (max-width: 768px) {
+  .s0-name {
+    max-width: 6em;
+    font-size: 17vw;
+  }
 }
 
 /* ==========================================================================

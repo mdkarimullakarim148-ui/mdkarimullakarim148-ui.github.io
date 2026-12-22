@@ -28,6 +28,8 @@ import { renderSceneBook, initSceneBook } from './scenes/sceneBook';
 import { initScrollGuide } from './components/ScrollGuide';
 import { initPaperPlane } from './components/PaperPlane';
 import { initGlass } from './lib/glass';
+import { openQuickWork } from './components/QuickWork';
+import './styles/quickwork.css';
 import { initVideos } from './lib/videos';
 
 function mountApp(): void {
@@ -38,7 +40,7 @@ function mountApp(): void {
     <header class="site-nav" id="site-nav">
       <a class="site-nav__brand glass" href="#scene-0">Karimulla</a>
       <nav class="site-nav__links glass" aria-label="Primary">
-        <button class="site-nav__link" type="button" data-jump="#scene-3">Work</button>
+        <button class="site-nav__link" type="button" data-open-work>Work</button>
         <button class="site-nav__link" type="button" data-jump="#scene-book">Contact</button>
       </nav>
     </header>
@@ -84,6 +86,8 @@ function mountApp(): void {
       if (target) scrollToScene(target);
     });
   });
+
+  app.querySelectorAll<HTMLElement>('[data-open-work]').forEach((btn) => btn.addEventListener('click', () => openQuickWork(btn)));
 
   const brand = app.querySelector<HTMLElement>('.site-nav__brand');
   brand?.addEventListener('click', (e) => {

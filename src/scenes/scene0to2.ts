@@ -14,7 +14,11 @@ export function renderScenes0To2(container: HTMLElement): void {
     <section class="scene scene-0" id="scene-0" aria-label="Introduction">
       <div class="scene-0__black"></div>
       <div class="scene-0__center">
-        <h1 class="scene-0__title">You know what?</h1>
+        <div class="scene-0__title s0-id">
+          <h1 class="s0-name">Mohammed Karimulla</h1>
+          <p class="s0-role">Video editor &amp; motion designer</p>
+          <button type="button" class="s0-cta" data-open-work>See work</button>
+        </div>
       </div>
     </section>
 
@@ -115,10 +119,11 @@ export function initScenes0To2(): SceneConfig[] {
   const s0Title = scene0.querySelector<HTMLElement>('.scene-0__title')!;
   const s0Black = scene0.querySelector<HTMLElement>('.scene-0__black')!;
 
-  // Signature word reveal on load for Scene 0
-  const s0Reveal = createWordReveal(s0Title, { duration: 0.75 });
+  // The name builds in on load, then the role and the button
+  const s0Reveal = createWordReveal(scene0.querySelector<HTMLElement>('.s0-name')!, { duration: 0.75 });
   if (!prefersReduced) {
-    s0Reveal.playNow(0.2);
+    s0Reveal.playNow(0.15);
+    gsap.from(scene0.querySelectorAll('.s0-role, .s0-cta'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.75, ease: 'power3.out' });
   }
 
   scene1.querySelectorAll<HTMLElement>('.cloud-line').forEach(renderCloudText);
@@ -156,7 +161,7 @@ export function initScenes0To2(): SceneConfig[] {
 
   // Hold, then the words grow past the camera while the black opens onto scene 1 behind it
   tl0
-    .to(s0Title, { scale: 5, filter: 'blur(20px)', duration: 0.6, ease: 'power2.in' }, 0.25)
+    .to(s0Title, { scale: 3, filter: 'blur(20px)', duration: 0.6, ease: 'power2.in' }, 0.25)
     .to(s0Title, { opacity: 0, duration: 0.3, ease: 'none' }, 0.55)
     .to(s0Black, { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 0.4);
 

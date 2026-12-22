@@ -119,7 +119,9 @@ export function initScrollEngine(): Lenis {
 /** Join all scenes into one scrubbed timeline. Call once, after every scene is built. */
 export function buildStage(configs: SceneConfig[], onNav: (isDark: boolean) => void): void {
   const track = document.querySelector<HTMLElement>('.scroll-track')!;
-  const lengthScale = window.matchMedia('(max-width: 768px)').matches ? 0.7 : 1;
+  // Scenes are authored long; the page scrolls them 40% shorter (half on phones, where a swipe
+  // travels further) so nobody has to scroll for ages to reach the next film
+  const lengthScale = window.matchMedia('(max-width: 768px)').matches ? 0.5 : 0.6;
   const master = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
 
   scenes.length = 0;

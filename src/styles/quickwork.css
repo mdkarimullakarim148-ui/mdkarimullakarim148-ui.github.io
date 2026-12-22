@@ -1,0 +1,207 @@
+/* Selected work: a quick grid over the story, for visitors in a hurry */
+.qw {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(6, 6, 8, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.qw.is-open {
+  opacity: 1;
+}
+.qw[hidden] {
+  display: none;
+}
+.qw-open .pp-layer,
+.qw-open .guide {
+  visibility: hidden;
+}
+.qw__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vh, 44px) clamp(18px, 4vw, 56px) 56px;
+  color: #f4efe3;
+  translate: 0 24px;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.qw.is-open .qw__inner {
+  translate: 0 0;
+}
+.qw__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.qw__title {
+  margin: 0;
+  font: 400 clamp(40px, 5vw, 76px) / 0.95 var(--f-serif);
+  letter-spacing: -0.02em;
+}
+.qw__close {
+  flex: none;
+  height: 44px;
+  padding: 0 1.3em;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: 600 15px / 1 var(--f-sans);
+  cursor: pointer;
+}
+.qw__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(18px, 3vh, 30px) 0 clamp(18px, 3vh, 28px);
+}
+.qw__filter {
+  height: 40px;
+  padding: 0 1.15em;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: #f4efe3;
+  font: 500 15px / 1 var(--f-sans);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.qw__filter[aria-pressed='true'] {
+  background: var(--c-yellow);
+  box-shadow: none;
+  color: #111;
+}
+@media (hover: hover) {
+  .qw__filter[aria-pressed='false']:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+.qw__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.qw__item[hidden] {
+  display: none;
+}
+.qw__card {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.qw__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: 10px;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: #15151a;
+}
+.qw__media :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.qw__media video {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.qw__card.is-playing video {
+  opacity: 1;
+}
+.qw__play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+.qw__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent #fff;
+}
+.qw__client {
+  font: 600 17px / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+}
+.qw__what {
+  color: rgba(244, 239, 227, 0.62);
+  font: 400 14px / 1.35 var(--f-sans);
+}
+@media (hover: hover) {
+  .qw__card:hover .qw__media :is(img, video) {
+    scale: 1.04;
+  }
+}
+.qw__card:focus-visible {
+  outline: none;
+}
+.qw__card:focus-visible .qw__media {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+.qw__more {
+  margin: 36px 0 0;
+  color: rgba(244, 239, 227, 0.55);
+  font: 400 15px / 1.4 var(--f-sans);
+}
+@media (max-width: 900px) {
+  .qw__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .qw__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -18px;
+    padding-inline: 18px;
+    scrollbar-width: none;
+  }
+  .qw__filter {
+    flex: none;
+  }
+  .qw__client {
+    font-size: 15px;
+  }
+  .qw__what {
+    font-size: 13px;
+  }
+  .qw__play {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qw,
+  .qw__inner {
+    transition: none;
+  }
+}

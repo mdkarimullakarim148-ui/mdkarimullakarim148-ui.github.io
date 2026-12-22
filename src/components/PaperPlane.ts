@@ -127,47 +127,63 @@ export function initPaperPlane(): void {
   const K = (id: string, p: number, x: number, y: number, o: Partial<Key> = {}) =>
     keys.push({ t: timeOf(id, p), x, y, k: 1, r: 60, b: 0, p: 36, h: 1, u: 0, c: 0, stop: false, ...o });
   const A = ABOUT_HOLD;
-  K('scene-0', 0, 50, 68, { r: 72, stop: true, p: 22 });
-  K('scene-1', 0.12, 66, 52, { r: 48, b: -26 });
+  // It never flies over words or faces: it rests in empty corners and changes sides above the screen
+  K('scene-0', 0, narrow ? 78 : 86, narrow ? 76 : 68, { r: 30, stop: true, p: 22 });
+  K('scene-1', 0.12, 90, 50, { r: 10, b: -20 });
   K('scene-1', 0.38, 82, 26, { r: 22, b: -12, k: 0.9 });
   K('scene-1', 0.6, 84, 22, { r: 14, k: 0.9, stop: true });
   K('scene-1', 0.88, 58, 26, { r: -60, b: 30 });
-  K('scene-2', 0.14, 24, 30, { r: -110, b: 22 });
-  K('scene-2', 0.33, 11, 34, { r: -165, b: 8, k: 0.9, stop: true });
+  K('scene-2', 0.12, 16, 54, { r: -130, b: 22 });
+  K('scene-2', 0.33, narrow ? 10 : 8, narrow ? 83 : 50, { r: -165, b: 8, k: 0.9, stop: true });
   K('scene-2', A - 0.21, 50, 56, { r: -360, b: 0, p: 8, k: 1.5 });
   K('scene-2', A - 0.14, 50, 53, { r: -360, p: 0, k: 1.5, h: 0.6, u: 1 });
   K('scene-2', A - 0.09, 50, 53, { r: -360, p: 0, h: 0.6, u: 1, c: 1 });
   K('scene-2', A + 0.06, 50, 53, { r: -360, p: 0, h: 0.6, u: 1, c: 1, stop: true });
   K('scene-2', A + 0.09, 50, 53, { r: -360, p: 0, h: 0.6, u: 1, c: 0 });
   K('scene-2', A + 0.15, 50, 54, { r: -360, p: 6, k: 1.4, u: 0 });
-  K('scene-2', A + 0.25, 80, 26, { r: -318, b: -28 });
-  K('scene-2', 0.98, 90, 18, { r: -330, k: 0.85 });
+  K('scene-2', A + 0.25, 92, 52, { r: -318, b: -28 });
+  K('scene-2', 0.98, 94, 26, { r: -330, k: 0.85 });
 
   // Through the work: rest at one side while a scene holds, cross over at the joins
   // Resting three-quarter on: nose towards the content, tipped so the wings and keel show
   const right = { x: 89, y: 30, r: -34 - 360, b: -24, p: 42 };
   const left = { x: 11, y: 30, r: 34 - 360, b: 24, p: 42 };
+  const away = { ...right, x: 114, y: -20 }; // no empty corner on a phone: it waits outside
   const tour: [string, number[], typeof right][] = [
     ['scene-3', [0.3, 0.8], { ...right, x: 92, y: 13 }], // above the phones
-    ['scene-6', [0.25, 0.9], right],
-    ['scene-7', [0.15, 0.85], left],
-    ['scene-fomo', [0.2, 0.82], { ...right, x: 94, y: 31 }], // between the headline and the ice pops
-    ['scene-gz', [0.2, 0.85], { ...right, x: 93, y: 12 }], // above the noticeboard
-    ['scene-8', [0.2, 0.85], { ...right, x: 93 }], // clear of the video
-    ['scene-9', [0.2, 0.85], { ...left, x: 9, y: 60 }], // under the bracelet card
+    ['scene-6', [0.25, 0.9], narrow ? away : right],
+    ['scene-7', [0.2, 0.85], { ...left, x: 9, y: 78 }], // under the headline
+    ['scene-fomo', [0.2, 0.82], narrow ? away : { ...right, x: 94, y: 31 }], // between the headline and the ice pops
+    ['scene-gz', [0.2, 0.85], { ...right, x: narrow ? 88 : 93, y: narrow ? 26 : 12 }], // above the noticeboard
+    ['scene-8', [0.2, 0.58], { ...left, x: 9, y: 74 }], // under the words; gone before the wall of films
+    ['scene-9', [0.2, 0.85], { ...left, x: narrow ? 12 : 8, y: narrow ? 84 : 78 }], // under the side cards
     ['scene-sign', [0.2, 0.9], right],
-    ['scene-10', [0.45, 0.9], { x: 7, y: 50, r: 30 - 360, b: 22, p: 42 }],
   ];
-  tour.forEach(([id, [a, b], spot]) => {
+  // In and out by the corner on its own side; it only changes sides above the screen. Neighbouring
+  // scenes overlap, so the way across is timed from one rest to the next, not inside either scene.
+  const corner = (x: number) => (x > 50 ? 114 : -14);
+  tour.forEach(([id, [a, b], spot], i) => {
     const turn = spot.x > 50 ? 1 : -1;
-    K(id, Math.max(0.02, a - 0.18), 50, 14, { r: -360 + 90 * turn, b: -30 * turn, k: 0.85 });
+    const before = tour[i - 1];
+    if (before) {
+      const [idB, [, bB], spotB] = before;
+      const from = timeOf(idB, bB);
+      const gap = timeOf(id, a) - from;
+      K(idB, bB, corner(spotB.x), -20, { r: spotB.r, b: spotB.x > 50 ? 30 : -30, k: 0.85 });
+      keys[keys.length - 1].t = from + gap * 0.42;
+      K(id, a, corner(spot.x), -20, { r: spot.r, b: -30 * turn, k: 0.85 });
+      keys[keys.length - 1].t = from + gap * 0.58;
+    }
     K(id, a, spot.x, spot.y, { r: spot.r, b: spot.b, p: spot.p, k: 0.8, stop: true });
     K(id, b, spot.x, spot.y + 4, { r: spot.r, b: spot.b, p: spot.p, k: 0.8, stop: true });
   });
+  // The wall of films fills the screen, so it waits outside
+  K('scene-10', 0.1, 114, -20, { r: -240 });
+  K('scene-10', 0.95, 114, -20, { r: -240 });
   // The ending: it dives with the falling films, circles the book and lands beside it
-  K('scene-book', bookAt(0.12), 26, 34, { r: -240, b: 26, k: 0.9 });
-  K('scene-book', bookAt(0.3), 52, 60, { r: -210, b: -18 });
-  K('scene-book', bookAt(0.5), 74, 40, { r: -290, b: -30, k: 0.85 });
+  K('scene-book', bookAt(0.12), 94, 26, { r: -240, b: 26, k: 0.9 });
+  K('scene-book', bookAt(0.3), 94, 56, { r: -210, b: -18 });
+  K('scene-book', bookAt(0.5), 93, 34, { r: -290, b: -30, k: 0.85 });
   K('scene-book', bookAt(0.62), 90, 62, { r: -200, b: 22, k: 0.8 });
   K('scene-book', bookAt(0.8), narrow ? 72 : 85, narrow ? 82 : 80, { r: -125, b: 0, p: 34, h: 0, k: 0.8, stop: true });
   K('scene-book', callAt(0.06), narrow ? 72 : 85, narrow ? 82 : 80, { r: -125, b: 0, p: 34, h: 0, k: 0.8, stop: true });
