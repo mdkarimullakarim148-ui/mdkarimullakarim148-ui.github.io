@@ -86,6 +86,23 @@
     font-size: 17vw;
   }
 }
+/* Short screens, such as a phone on its side: keep the button clear of the scroll hint */
+@media (max-height: 560px) {
+  .s0-id {
+    margin-top: -16svh;
+  }
+  .s0-name {
+    max-width: none;
+    font-size: min(10vw, 20svh);
+  }
+  .s0-role {
+    margin-top: 0.5em;
+  }
+  .s0-cta {
+    margin-top: 4svh;
+    padding-block: 0.8em;
+  }
+}
 
 /* ==========================================================================
    Scene 1: Cloud Words
