@@ -1,0 +1,369 @@
+/* Scene 8: Ralla */
+.scene-8 {
+  --fh: 72lvh;
+  --ox: 73%;
+  color: #fff;
+}
+.s8-water {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.s8-crest {
+  position: absolute;
+  bottom: 99.8%;
+  left: 0;
+  width: 220%;
+  height: 15lvh;
+}
+.s8-deep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0f6a7c 0%, #0a4a59 34%, #052c38 72%, #031b24 100%);
+}
+.s8-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 168deg at 62% -22%, transparent 0 4deg, rgba(160, 240, 250, 0.2) 7deg, transparent 10deg 13deg, rgba(160, 240, 250, 0.15) 16deg, transparent 21deg),
+    radial-gradient(60% 50% at 62% 0%, rgba(130, 225, 240, 0.32), transparent 70%);
+}
+.s8-drops i {
+  position: absolute;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 7%, transparent 12%), radial-gradient(circle, transparent 52%, rgba(200, 248, 255, 0.5) 72%);
+}
+.s8-open {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  pointer-events: none;
+}
+.s8-logo {
+  width: min(58vw, 1100px);
+  height: auto;
+}
+.s8-claim {
+  position: absolute;
+  top: 63%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(28px, 4vw, 66px) / 1.1 var(--f-serif);
+  letter-spacing: -0.02em;
+}
+.s8-copy {
+  position: absolute;
+  top: 50%;
+  left: 6vw;
+  width: 42vw;
+  transform: translateY(-58%);
+}
+.s8-copy h2 {
+  margin: 0;
+  font: 400 min(7.4vw, 16lvh) / 0.92 var(--f-serif);
+  letter-spacing: -0.035em;
+}
+.s8-copy p {
+  max-width: 22em;
+  margin: 0.9em 0 0;
+  color: #c8eef4;
+  font: 500 clamp(18px, 1.7vw, 27px) / 1.35 var(--f-sans);
+  letter-spacing: -0.015em;
+}
+.s8-object {
+  position: absolute;
+  top: calc(47% - var(--fh) / 2);
+  left: var(--ox);
+  height: var(--fh);
+  width: calc(var(--fh) * 9 / 16);
+  margin-left: calc(var(--fh) * -9 / 32);
+}
+.s8-post {
+  position: absolute;
+  top: 12%;
+  left: 6%;
+  width: 88%;
+  aspect-ratio: 4 / 5;
+  transform-origin: 50% 130%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The card picture moves inside the link, so the area under the pointer stays put while it lifts */
+.s8-post img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: #06222b;
+  object-fit: cover;
+  box-shadow: 0 24px 60px -14px rgba(0, 12, 18, 0.7);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+.s8-post:focus-visible {
+  outline: none;
+}
+.s8-post:focus-visible img {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+/* Pointing at a card draws it up out of the hand, along its own tilt, like picking a card.
+   The others step back a little, so the eye goes to the one that will open. */
+@media (hover: hover) and (pointer: fine) {
+  .s8-post:hover img,
+  .s8-post:focus-visible img {
+    transform: translateY(-11%);
+    box-shadow: 0 46px 70px -22px rgba(0, 12, 18, 0.85);
+  }
+  .s8-fan:has(.s8-post:hover) .s8-post:not(:hover) img {
+    filter: brightness(0.72) saturate(0.85);
+  }
+}
+.s8-script {
+  top: 14%;
+  width: min(40vw, 620px);
+  height: auto;
+  margin-left: calc(min(40vw, 620px) / -2);
+  padding: 2.6vw 2.8vw 2.8vw;
+  border-radius: 34px;
+}
+.s8-hook {
+  margin: 0;
+  font: 400 clamp(32px, 3.7vw, 60px) / 1.04 var(--f-serif);
+  letter-spacing: -0.02em;
+}
+.s8-script ol {
+  margin: 1.5em 0 0;
+  padding: 0 0 0 1.2em;
+  font: 600 clamp(18px, 1.6vw, 25px) / 1.75 var(--f-sans);
+  letter-spacing: -0.015em;
+}
+.s8-script li::marker {
+  color: #86e6f2;
+}
+.s8-frame video,
+.s8-edit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s8-frame {
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 40px 90px -22px rgba(0, 10, 16, 0.8);
+}
+.s8-finder {
+  position: absolute;
+  inset: 5%;
+}
+.s8-finder b {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: solid #fff;
+  border-width: 3px 0 0 3px;
+}
+.s8-finder b:nth-child(2) {
+  right: 0;
+  rotate: 90deg;
+}
+.s8-finder b:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  rotate: 180deg;
+}
+.s8-finder b:nth-child(4) {
+  bottom: 0;
+  rotate: 270deg;
+}
+.s8-finder span {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50%;
+  padding-left: 18px;
+  font: 700 16px / 1 var(--f-sans);
+}
+.s8-finder span::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff3b30;
+}
+.s8-knob {
+  position: absolute;
+  z-index: 1;
+  top: calc(47% + var(--fh) * 0.3 - 46px);
+  left: calc(var(--ox) - var(--fh) * 9 / 32 - 46px);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+}
+.s8-dock {
+  position: absolute;
+  bottom: 4lvh;
+  left: 50%;
+  display: flex;
+  width: 41em;
+  margin-left: -20.5em;
+  padding: 0.4em;
+  border-radius: 999px;
+  font: 600 clamp(14px, 1.25vw, 19px) / 1 var(--f-sans);
+  letter-spacing: -0.01em;
+}
+.s8-dock span {
+  position: relative;
+  flex: 1;
+  padding: 0.95em 0;
+  text-align: center;
+}
+.s8-lens {
+  position: absolute;
+  top: 0.4em;
+  bottom: 0.4em;
+  left: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.9), inset -1px -1px 1px rgba(255, 255, 255, 0.5), 0 6px 18px rgba(0, 20, 30, 0.3);
+}
+.s8-wall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.8lvh;
+  overflow: hidden;
+}
+.s8-count {
+  margin: 0 0 1.4lvh;
+  text-align: center;
+  font: 400 min(8vw, 14lvh) / 1 var(--f-serif);
+  letter-spacing: -0.035em;
+}
+.s8-row {
+  display: flex;
+  gap: 1.8lvh;
+  width: max-content;
+  padding: 0 4vw;
+  will-change: transform;
+}
+.s8-film {
+  position: relative;
+  flex: none;
+  width: 20.5lvh;
+  height: 35lvh;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #06222b;
+  cursor: pointer;
+}
+.s8-film img,
+.s8-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .s8-film:hover :is(img, video) {
+    scale: 1.07;
+  }
+}
+@media (max-width: 768px) {
+  .scene-8 {
+    --fh: min(56lvh, 138vw);
+    --ox: 50%;
+  }
+  .s8-object {
+    top: 31lvh;
+  }
+  .s8-logo {
+    width: 78vw;
+  }
+  .s8-claim {
+    top: 57%;
+    padding: 0 12vw;
+    font-size: 9.4vw;
+    text-wrap: balance;
+  }
+  .s8-copy {
+    top: 15lvh;
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    transform: none;
+    text-align: center;
+  }
+  .s8-copy h2 {
+    font-size: 13vw;
+  }
+  .s8-copy p {
+    margin: 0.5em auto 0;
+    font-size: 16px;
+  }
+  .s8-post {
+    top: 4%;
+  }
+  .s8-script {
+    top: 33lvh;
+    width: 86vw;
+    margin-left: -43vw;
+    padding: 7vw;
+  }
+  .s8-hook {
+    font-size: 9.6vw;
+  }
+  .s8-knob {
+    top: calc(31lvh + var(--fh) * 0.8 - 34px);
+    left: calc(50% - var(--fh) * 9 / 32 - 34px);
+    width: 68px;
+    height: 68px;
+  }
+  .s8-dock {
+    width: 92vw;
+    margin-left: -46vw;
+    font-size: 13.5px;
+  }
+  .s8-count {
+    font-size: 15vw;
+  }
+  .s8-film {
+    width: 14lvh;
+    height: 24.5lvh;
+    border-radius: 14px;
+  }
+}
+.scene-8.is-static {
+  padding: 12vh 5vw;
+  background: #052c38;
+}
+.is-static :is(.s8-water, .s8-rays, .s8-drops, .s8-dock, .s8-knob, .s8-finder, .s8-fan, .s8-frame) {
+  display: none;
+}
+.is-static :is(.s8-open, .s8-claim, .s8-copy, .s8-object, .s8-wall) {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 24px 0;
+  transform: none;
+}
+.is-static .s8-row {
+  flex-wrap: wrap;
+  width: auto;
+}

@@ -1,0 +1,706 @@
+/* The end: the wall falls as paper into a book, the cover holds the contact */
+.scene-book {
+  --H: min(58lvh, 66vw / 1.38);
+  --W: calc(var(--H) * 1.38);
+  --t: 16px;
+  background: #040406;
+}
+.bk-view {
+  position: absolute;
+  inset: 0;
+  perspective: 1700px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bk-cam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.bk-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+.bk-world > * {
+  position: absolute;
+}
+
+/* A dark table under a warm lamp */
+.bk-table {
+  top: calc(var(--H) * -1.6);
+  left: calc(var(--W) * -1.6);
+  width: calc(var(--W) * 5.2);
+  height: calc(var(--H) * 4.2);
+  background:
+    radial-gradient(closest-side at 55% 52%, rgba(255, 214, 160, 0.13), transparent 70%),
+    radial-gradient(closest-side, #1c1a18 0%, #0d0c0c 62%, #040406 100%);
+  transform: translateZ(-1px);
+}
+.bk-shadow {
+  top: 0;
+  left: 0;
+  width: calc(var(--W) * 2);
+  height: var(--H);
+  border-radius: 2%;
+  background: rgba(0, 0, 0, 0.8);
+  filter: blur(26px);
+  transform: translate3d(2%, 4%, -0.5px) scale(1.02);
+}
+.bk-contact {
+  top: 0;
+  left: var(--W);
+  width: var(--W);
+  height: var(--H);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.9);
+  filter: blur(5px);
+  transform: translate3d(3px, 5px, -0.4px) scale(1.015);
+  opacity: 0;
+}
+.bk-back {
+  top: 0;
+  left: var(--W);
+  width: var(--W);
+  height: var(--H);
+  border-radius: 0 8px 8px 0;
+  background: #0d2266;
+  transform: translateZ(0) scale(1.02);
+}
+
+/* The page block on the right */
+.bk-block {
+  top: 0;
+  left: var(--W);
+  width: var(--W);
+  height: var(--H);
+  transform-style: preserve-3d;
+}
+.bk-page {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(60, 40, 20, 0.28), transparent 9%),
+    linear-gradient(160deg, #f4efe4, #e6dfcf);
+  transform: translateZ(var(--t));
+}
+.bk-edge {
+  position: absolute;
+  --board: linear-gradient(to bottom, #0f2770 0 3px, transparent 3px);
+  background:
+    var(--board),
+    repeating-linear-gradient(0deg, #f1ebdc 0 1px, #c3baa5 1px 2px);
+}
+.bk-block .bk-edge {
+  --h: calc(var(--t) + var(--g, 0px));
+}
+.bk-edge--foot,
+.bk-edge--head {
+  left: 0;
+  width: 100%;
+  height: var(--h);
+}
+.bk-edge--foot {
+  top: 100%;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+.bk-edge--head {
+  top: calc(var(--h) * -1);
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+}
+.bk-edge--side {
+  top: 0;
+  left: 100%;
+  width: var(--h);
+  height: 100%;
+  background:
+    linear-gradient(to right, #0f2770 0 3px, transparent 3px),
+    repeating-linear-gradient(90deg, #f1ebdc 0 1px, #c3baa5 1px 2px);
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+
+/* Falling films */
+.bk-tile {
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #15151a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.bk-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bk-tile.is-off img {
+  opacity: 0.09;
+}
+
+/* The cover turns on the spine, from the left half onto the right */
+.bk-coverwrap {
+  top: 0;
+  left: 0;
+  width: var(--W);
+  height: var(--H);
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+
+/* Paper, shared by the pages */
+.scene-book {
+  --paper: linear-gradient(160deg, #f6f1e6, #e8e1d1);
+  --paper-b: linear-gradient(200deg, #f6f1e6, #e8e1d1);
+}
+
+/* The left page block, carried by the cover when it closes */
+.bk-lblock {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.bk-lblock .bk-edge {
+  --h: calc(var(--c) + var(--tl));
+  --board: linear-gradient(to bottom, #0f2770 0 var(--c), transparent var(--c));
+}
+.bk-lpage {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgba(60, 40, 20, 0.3), transparent 9%),
+    var(--paper);
+  transform: translateZ(calc(var(--c) + var(--tl)));
+}
+.bk-edge--fore {
+  top: 0;
+  left: calc(var(--h) * -1);
+  width: var(--h);
+  height: 100%;
+  background:
+    linear-gradient(to left, #0f2770 0 var(--c), transparent var(--c)),
+    repeating-linear-gradient(90deg, #f1ebdc 0 1px, #c3baa5 1px 2px);
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+
+/* Turning pages: three strips each, hinged so the page can bend */
+.bk-leaf {
+  top: 0;
+  left: 0;
+  width: 0;
+  height: var(--H);
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.bk-seg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+}
+.bk-seg .bk-seg {
+  right: 100%;
+}
+.bk-lf {
+  position: absolute;
+  inset: 0 -1px;
+  backface-visibility: hidden;
+  background: var(--paper);
+}
+.bk-lf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #2a1e0c;
+  opacity: var(--s, 0);
+}
+.bk-lf--b {
+  transform: rotateY(180deg);
+}
+.bk-seg--0 > .bk-lf--f {
+  background: linear-gradient(270deg, rgba(60, 40, 20, 0.3), transparent 45%), var(--paper);
+}
+.bk-seg--0 > .bk-lf--b {
+  background-color: #efe9dc;
+}
+.bk-lf i {
+  position: absolute;
+  bottom: 5%;
+  color: rgba(40, 32, 20, 0.45);
+  font: 500 calc(var(--H) * 0.026) / 1 var(--f-sans);
+  font-style: normal;
+}
+.bk-lf--f i {
+  left: 30%;
+}
+.bk-lf--b i {
+  right: 30%;
+}
+
+/* The spine, drawn between the back and the closing cover */
+.bk-spinebar {
+  top: 0;
+  left: var(--W);
+  height: var(--H);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0a1d58, #17368c 50%, #0a1d58);
+  transform-origin: 0 50%;
+  visibility: hidden;
+}
+.bk-spinebar span {
+  writing-mode: vertical-rl;
+  color: rgba(244, 239, 227, 0.7);
+  font: 600 calc(var(--H) * 0.024) / 1 var(--f-sans);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+.bk-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* Cover: royal blue cloth, cream type, a yellow WhatsApp button */
+.bk-cover {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 0 8px 8px 0;
+  background:
+    radial-gradient(90% 70% at 30% 18%, rgba(255, 236, 200, 0.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 25% 15%, #2148b0 0%, #17368c 45%, #0c2264 100%);
+  color: #f4efe3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: rotateY(180deg) scale(1.02);
+}
+.bk-cv {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 4.4cqw 5cqw 4cqw 10.5cqw;
+}
+.bk-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5.5cqw;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1) 82%, rgba(255, 255, 255, 0.14) 82%, rgba(255, 255, 255, 0.14) 86%, transparent 86%);
+}
+.bk-spine span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: rgba(244, 239, 227, 0.5);
+  font: 500 1.35cqw / 1 var(--f-sans);
+  letter-spacing: 0.3em;
+}
+.bk-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding-bottom: 1.5cqw;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.24);
+  color: rgba(244, 239, 227, 0.75);
+  font: 500 1.6cqw / 1 var(--f-sans);
+}
+.bk-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.bk-head {
+  max-width: 6.8em;
+  margin: 0;
+  font: 400 10.4cqw / 0.88 var(--f-serif);
+  letter-spacing: -0.035em;
+}
+.bk-ask {
+  margin: 4cqw 0 1.7cqw;
+  font: 500 2.7cqw / 1 var(--f-sans);
+}
+/* What the visitor needs: each choice opens WhatsApp with the message written */
+.bk-needs {
+  display: flex;
+  gap: 1.3cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-needs a {
+  display: grid;
+  place-items: center;
+  height: 6.8cqw;
+  padding: 0 2.9cqw;
+  border-radius: 99px;
+  background: rgba(244, 239, 227, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 227, 0.5);
+  color: #f4efe3;
+  font: 500 2.7cqw / 1 var(--f-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.bk-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.7cqw;
+  height: 9.2cqw;
+  margin-top: 2.2cqw;
+  padding: 0 4.4cqw 0 3.4cqw;
+  border-radius: 99px;
+  background: var(--c-yellow);
+  color: #0c2264;
+  font: 600 3.4cqw / 1 var(--f-sans);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 1.4cqw 2.8cqw -1cqw rgba(0, 0, 0, 0.55);
+  transition: background 0.25s;
+}
+.bk-wa svg {
+  width: 5cqw;
+  fill: currentColor;
+}
+@media (hover: hover) {
+  .bk-needs a:hover {
+    background: #f4efe3;
+    color: #0c2264;
+  }
+  .bk-wa:hover {
+    background: #ffe45c;
+  }
+  .bk-index a:hover b {
+    color: var(--c-yellow);
+  }
+}
+.bk-index {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(244, 239, 227, 0.24);
+  list-style: none;
+}
+.bk-index li + li {
+  border-left: 1px solid rgba(244, 239, 227, 0.24);
+  padding-left: 2.6cqw;
+}
+.bk-index li {
+  padding-right: 2.6cqw;
+}
+.bk-index li:last-child {
+  padding-right: 0;
+}
+.bk-index a {
+  display: grid;
+  gap: 0.9cqw;
+  padding-top: 1.9cqw;
+  color: inherit;
+  text-decoration: none;
+}
+.bk-index span {
+  color: rgba(244, 239, 227, 0.6);
+  font: 500 1.4cqw / 1 var(--f-sans);
+}
+.bk-index b {
+  font: 600 1.72cqw / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.bk-cover a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.scene-book.is-open .bk-cover a {
+  pointer-events: auto;
+}
+.scene-book:not(.is-open) .bk-cover a {
+  pointer-events: none;
+}
+@container (max-width: 520px) {
+  .bk-cv {
+    padding: 5cqw 5.5cqw 4.5cqw 11cqw;
+  }
+  .bk-top {
+    font-size: 2.8cqw;
+  }
+  .bk-top__role {
+    display: none;
+  }
+  .bk-spine span {
+    font-size: 2.3cqw;
+  }
+  .bk-head {
+    max-width: none;
+    font-size: 8.3cqw;
+    white-space: nowrap;
+  }
+  .bk-ask {
+    margin: 2.6cqw 0 1.6cqw;
+    font-size: 3.6cqw;
+  }
+  .bk-needs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4cqw;
+    width: 100%;
+  }
+  .bk-needs a {
+    height: 10.4cqw;
+    font-size: 4.6cqw;
+  }
+  .bk-wa {
+    justify-content: center;
+    width: 100%;
+    height: 12.4cqw;
+    margin-top: 1.8cqw;
+    font-size: 5.2cqw;
+  }
+  .bk-wa svg {
+    width: 6.4cqw;
+  }
+  .bk-index b {
+    display: none;
+  }
+  .bk-index span {
+    color: #f4efe3;
+    font-size: 3.2cqw;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+@media (max-width: 768px) {
+  .scene-book {
+    --H: min(60lvh, 94vw / 1.38);
+    --t: 10px;
+  }
+  .bk-tile {
+    border-radius: 6px;
+  }
+}
+
+/* Reduced motion: just the cover */
+.scene-book.is-static {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 10vh 4vw;
+}
+.is-static :is(.bk-view, .bk-cam, .bk-world) {
+  position: static;
+  width: auto;
+  height: auto;
+  perspective: none;
+  transform: none;
+  pointer-events: auto;
+}
+.is-static .bk-world > :not(.bk-coverwrap),
+.is-static .bk-lblock {
+  display: none;
+}
+.is-static .bk-coverwrap {
+  position: relative;
+}
+.is-static .bk-cover {
+  transform: none;
+}
+.is-static .bk-cover a {
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------------------ the telephone */
+.bk-phone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.bk-phone-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 7vh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.bk-rings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.bk-rings i {
+  position: absolute;
+  top: -11vh;
+  left: -11vh;
+  width: 22vh;
+  height: 22vh;
+  border: 1px solid rgba(255, 214, 10, 0.55);
+  border-radius: 50%;
+  opacity: calc(var(--ring, 0) * 0.9);
+  animation: bk-ring 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.bk-rings i:nth-child(2) {
+  animation-delay: 0.36s;
+}
+.bk-rings i:nth-child(3) {
+  animation-delay: 0.72s;
+}
+@keyframes bk-ring {
+  from {
+    scale: 0.35;
+    border-color: rgba(255, 214, 10, 0.7);
+  }
+  to {
+    scale: 1.25;
+    border-color: rgba(255, 214, 10, 0);
+  }
+}
+.bk-phone-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  border-radius: 24px;
+  cursor: pointer;
+  pointer-events: none;
+}
+.bk-phone-hit:focus-visible {
+  outline: 2px solid var(--c-yellow);
+  outline-offset: 6px;
+}
+
+.bk-call {
+  position: absolute;
+  top: 50%;
+  left: 59vw;
+  z-index: 3;
+  width: 21vw;
+  translate: 0 -50%;
+  color: #f4efe3;
+  pointer-events: none;
+}
+.scene-book.is-call :is(.bk-call, .bk-phone-hit) {
+  pointer-events: auto;
+}
+.bk-call__head {
+  margin: 0 0 3.2vh;
+  font: 400 clamp(30px, 3.1vw, 58px) / 0.95 var(--f-serif);
+  letter-spacing: -0.02em;
+}
+.bk-call__num {
+  --line: 0;
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 1.2vh;
+  color: var(--c-yellow);
+  font: 600 clamp(20px, 1.9vw, 34px) / 1 var(--f-sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bk-call__num::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--line));
+  transition: height 0.3s;
+}
+.bk-call__num i {
+  display: inline-block;
+  overflow: hidden;
+  font-style: normal;
+  line-height: 1.12;
+}
+.bk-call__num i.sp {
+  width: 0.32em;
+}
+.bk-call__num b {
+  display: inline-block;
+  font-weight: inherit;
+}
+.bk-call__note {
+  margin: 2.2vh 0 0;
+  color: rgba(244, 239, 227, 0.62);
+  font: 400 clamp(13px, 0.95vw, 16px) / 1.4 var(--f-sans);
+}
+@media (hover: hover) {
+  .bk-call__num:hover::after {
+    height: 4px;
+  }
+}
+.bk-call__num:focus-visible {
+  outline: 2px solid var(--c-yellow);
+  outline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+  .bk-call {
+    top: 11vh;
+    left: 7vw;
+    width: 54vw;
+    translate: none;
+  }
+  .bk-call__head {
+    margin-bottom: 2.2vh;
+    font-size: 34px;
+  }
+  .bk-call__num {
+    font-size: 21px;
+  }
+  .bk-rings i {
+    top: -8vh;
+    left: -8vh;
+    width: 16vh;
+    height: 16vh;
+  }
+}
+
+/* Reduced motion: the call block sits under the cover */
+.is-static :is(.bk-phone, .bk-phone-shadow, .bk-rings, .bk-phone-hit) {
+  display: none;
+}
+.scene-book.is-static {
+  grid-auto-flow: row;
+  gap: 6vh;
+}
+.is-static .bk-call {
+  position: static;
+  width: auto;
+  max-width: 520px;
+  translate: none;
+  text-align: center;
+  pointer-events: auto;
+}

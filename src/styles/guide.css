@@ -1,0 +1,125 @@
+/* Scroll guidance, see src/components/ScrollGuide.ts */
+.guide {
+  position: fixed;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  /* Moves in from below the screen. No fading: glass needs full opacity to show what is behind it */
+  translate: 0 30lvh;
+  visibility: hidden;
+  transition:
+    translate 0.5s cubic-bezier(0.5, 0, 0.8, 0.3),
+    visibility 0s 0.5s;
+}
+.guide.is-on {
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    translate 0.8s cubic-bezier(0.2, 0.9, 0.25, 1),
+    visibility 0s;
+}
+.site-nav.is-dark ~ .guide {
+  color: #06122e;
+}
+.guide:focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+.guide--intro {
+  bottom: 6svh;
+  left: 50%;
+  width: 13.2em;
+  margin-left: -6.6em;
+  gap: 0.7em;
+  padding: 0.85em 0;
+  font: 600 clamp(16px, 1.3vw, 20px) / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+}
+.guide--next {
+  right: 26px;
+  bottom: 3.4svh;
+  gap: 0.45em;
+  height: 48px;
+  padding: 0 0.85em 0 1.15em;
+  font: 600 15px / 1 var(--f-sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.guide--next svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide.is-on svg {
+  animation: guide-nudge 1.6s ease-in-out infinite;
+}
+.guide__mouse {
+  position: relative;
+  width: 17px;
+  height: 27px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+}
+.guide__mouse::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.guide.is-on .guide__mouse::after {
+  animation: guide-wheel 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.guide__swipe {
+  width: 13px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 2.6px 0 0 2.6px;
+  border-radius: 2px;
+  rotate: 45deg;
+  margin-top: 6px;
+}
+.guide.is-on .guide__swipe {
+  animation: guide-swipe 1.5s ease-in-out infinite;
+}
+@keyframes guide-nudge {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(5px); }
+}
+@keyframes guide-wheel {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  80%, 100% { transform: translateY(9px); opacity: 0; }
+}
+@keyframes guide-swipe {
+  0%, 100% { transform: translate(3px, 3px); }
+  50% { transform: translate(-3px, -3px); }
+}
+@media (max-width: 768px) {
+  .guide--next {
+    right: 12px;
+    bottom: 12svh;
+    height: 42px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide,
+  .guide * ,
+  .guide *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

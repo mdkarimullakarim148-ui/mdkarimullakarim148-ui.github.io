@@ -1,0 +1,196 @@
+/* "i create …": one slide, three words, nine films */
+.scene-3 {
+  --ph: min(66lvh, 60vw);
+  background: var(--c-white);
+}
+
+.s3-navy {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(90% 80% at 50% 40%, #0b3796 0%, #052a75 45%, var(--c-navy) 100%);
+}
+
+.s3-floor {
+  position: absolute;
+  inset: 78% 0 0;
+  background: linear-gradient(180deg, #0a3489 0%, #041f58 100%);
+  mask-image: linear-gradient(transparent, #000 14%);
+}
+
+/* Headline: "i create" stays, the words under it change */
+.s3-head {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: var(--c-royal);
+  font-weight: 400;
+  text-align: center;
+  pointer-events: none;
+}
+
+.s3-create {
+  font: 600 min(3.1lvh, 5.4vw) / 1 var(--f-sans);
+  letter-spacing: -0.05em;
+}
+
+.s3-words {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: min(16lvh, 30vw);
+}
+
+.s3-w {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.s3-big {
+  margin: 0.02em 0 0.04em;
+  font: 400 min(10lvh, 18vw) / 1.08 var(--f-anton);
+  letter-spacing: -0.005em;
+}
+
+.s3-small {
+  font: 600 min(3.1lvh, 5.4vw) / 1 var(--f-sans);
+  letter-spacing: -0.05em;
+}
+
+/* story / telling */
+.s3-story {
+  color: var(--c-white);
+  font: 400 min(13.5lvh, 26vw) / 0.86 var(--f-serif);
+  letter-spacing: -0.045em;
+}
+
+.s3-telling {
+  margin: -0.2em 0 0 2.4em;
+  color: #000;
+  font: 800 min(4.6lvh, 8.6vw) / 1 var(--f-mont);
+  letter-spacing: -0.07em;
+}
+
+/* Short – FORM / content */
+.s3-line {
+  color: #0b0b0b;
+}
+
+.s3-short {
+  font: 400 min(8.4lvh, 15vw) / 0.95 var(--f-serif);
+  letter-spacing: -0.045em;
+}
+
+.s3-form {
+  color: var(--c-royal);
+  font: 800 min(6.8lvh, 12.2vw) / 0.95 var(--f-mont);
+  letter-spacing: -0.045em;
+}
+
+.s3-content {
+  margin: -0.12em 0 0 -1.6em;
+  color: #0b0b0b;
+  font: italic 400 min(8lvh, 14.4vw) / 0.9 var(--f-serif);
+  letter-spacing: -0.045em;
+}
+
+/* Phones */
+.s3-rig {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  perspective: 1700px;
+  transform-style: preserve-3d;
+}
+
+.s3-slot {
+  position: absolute;
+  top: calc(var(--ph) / -2);
+  left: calc(var(--ph) * 9 / 19.5 / -2);
+  width: calc(var(--ph) * 9 / 19.5);
+  height: var(--ph);
+  transform-style: preserve-3d;
+}
+
+.s3-slot--1 {
+  z-index: 1;
+}
+
+.s3-slot > .phone-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Where the middle phone ends: the real-estate scene starts its phone from this box */
+.s3-end {
+  --ph: 104lvh;
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: calc(var(--ph) * 9 / 19.5);
+  height: var(--ph);
+  margin-left: calc(var(--ph) * 9 / 19.5 / -2);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .scene-3 {
+    --ph: min(62lvh, 135vw);
+  }
+  .s3-head {
+    top: 9%;
+  }
+  .s3-end {
+    --ph: min(78lvh, 172vw);
+    top: 13%;
+  }
+}
+
+/* Reduced motion: a plain white page of phones */
+.scene-3.is-static {
+  padding: 12vh 5vw;
+}
+.is-static .s3-navy,
+.is-static .s3-w--story,
+.is-static .s3-w--short {
+  display: none;
+}
+.is-static .s3-head,
+.is-static .s3-words,
+.is-static .s3-w,
+.is-static .s3-rig,
+.is-static .s3-slot,
+.is-static .s3-slot > .phone-wrap {
+  position: static;
+  width: auto;
+  height: auto;
+}
+.is-static .s3-rig {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 40px;
+}
+.is-static .s3-slot {
+  display: contents;
+}
+.is-static .s3-slot > .phone-wrap {
+  width: min(220px, 40vw);
+}

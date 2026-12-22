@@ -1,0 +1,164 @@
+/* Scene 7: one edit, opened up */
+.s7-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+/* The same plot map as the road in scene 6, now seen from above */
+.s7-map {
+  position: absolute;
+  inset: -30%;
+  background: repeat center / 1500px 700px;
+  rotate: -14deg;
+  will-change: transform;
+}
+.s7-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 85% at 50% 50%, rgba(255, 255, 255, 0.93) 35%, rgba(255, 255, 255, 0.5) 100%);
+}
+.s7-view {
+  position: absolute;
+  inset: 0;
+  perspective: 1900px;
+}
+.s7-stack {
+  --h: 84lvh;
+  position: absolute;
+  top: 8lvh;
+  left: 50%;
+  width: calc(var(--h) * 9 / 16);
+  height: var(--h);
+  margin-left: calc(var(--h) * -9 / 32);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.s7-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.s7-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  background: #0b1a3a;
+  box-shadow: 0 30px 70px -26px rgba(6, 18, 46, 0.45);
+}
+.s7-label {
+  position: absolute;
+  left: 4px;
+  bottom: -2.3em;
+  padding: 0.22em 0.6em;
+  border-radius: 999px;
+  background: #fff;
+  color: #06122e;
+  font: 600 clamp(22px, 2vw, 32px) / 1.2 var(--f-sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.s7-line {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  color: var(--c-royal);
+  font: 400 min(5.9vw, 12lvh) / 1.06 var(--f-anton);
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+.s7-line > span {
+  position: absolute;
+  top: 50%;
+  width: calc(50vw - 84lvh * 9 / 32);
+  padding: 0 2.4vw;
+  transform: translateY(-50%);
+}
+.s7-line > span:first-child {
+  left: 0;
+  text-align: right;
+}
+.s7-line > span:last-child {
+  right: 0;
+}
+.s7-line--open > span {
+  top: 12%;
+  width: auto;
+  transform: none;
+}
+.s7-line--open > span:last-child {
+  top: calc(12% + 1.06em);
+  right: auto;
+  left: 0;
+}
+.s7-watch {
+  position: absolute;
+  bottom: 3.4lvh;
+  left: 50%;
+  width: 12.4em;
+  margin-left: -6.2em;
+  padding: 0.85em 0;
+  border: 0;
+  border-radius: 999px;
+  color: #06122e;
+  font: 600 clamp(16px, 1.35vw, 21px) / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .s7-stack {
+    --h: min(66lvh, 150vw);
+    top: 22.5lvh;
+  }
+  .s7-label {
+    font-size: 30px;
+  }
+  .s7-line {
+    font-size: min(12vw, 6.4lvh);
+  }
+  .s7-line > span,
+  .s7-line--open > span {
+    top: 9lvh;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0;
+    text-align: center !important;
+    transform: none;
+  }
+  .s7-line > span:last-child,
+  .s7-line--open > span:last-child {
+    top: calc(9lvh + 1.04em);
+  }
+}
+.scene-7.is-static {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  padding: 10vh 5vw;
+  background: #fff;
+}
+.is-static .s7-line,
+.is-static .s7-line > span,
+.is-static .s7-view,
+.is-static .s7-stack,
+.is-static .s7-watch {
+  position: static;
+  margin: 0;
+  width: auto;
+  transform: none;
+}
+.is-static .s7-stack {
+  position: relative;
+  width: 300px;
+  height: 533px;
+}
+.is-static .s7-bg,
+.is-static .s7-label,
+.is-static .s7-line--open {
+  display: none;
+}

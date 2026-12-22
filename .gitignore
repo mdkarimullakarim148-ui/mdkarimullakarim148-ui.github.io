@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+# Private notes and reference pictures that are not my work: never published
+PROMPT.md
+reference/

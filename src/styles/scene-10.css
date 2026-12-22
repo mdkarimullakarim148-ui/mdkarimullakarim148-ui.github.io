@@ -1,0 +1,126 @@
+/* Scene 10: every film */
+.s10-view {
+  position: absolute;
+  inset: 8lvh 0 12lvh;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+}
+.s10-wall {
+  --cols: 12;
+  --gap: 0.55vw;
+  --w: min(calc((100vw - 1.6vw) / var(--cols) - var(--gap)), calc((80lvh / 4 - var(--gap)) * 9 / 14.6));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: calc((var(--w) + var(--gap)) * var(--cols));
+  transform-style: preserve-3d;
+}
+.s10-film {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 9 / 14.6;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #15151a;
+  cursor: pointer;
+}
+.s10-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s, scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.s10-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.s10-preview.is-playing {
+  opacity: 1;
+}
+/* Whose film it is, shown while the pointer is on it */
+.s10-name {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: -webkit-box;
+  padding: 2.4em 0.7em 0.65em;
+  overflow: hidden;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  color: #fff;
+  font: 600 clamp(10px, 0.78vw, 13px) / 1.25 var(--f-sans);
+  letter-spacing: -0.01em;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.25s ease, translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .s10-film:hover img {
+    scale: 1.1;
+  }
+  .s10-film:hover .s10-name,
+  .s10-film:focus-visible .s10-name {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.s10-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 6, 0.66);
+  pointer-events: none;
+}
+.s10-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: #fff;
+  font: 400 min(14vw, 28lvh) / 0.9 var(--f-serif);
+  letter-spacing: -0.05em;
+  text-align: center;
+  pointer-events: none;
+}
+.s10-title > span {
+  display: block;
+}
+@media (max-width: 768px) {
+  .s10-wall {
+    --cols: 8;
+    --gap: 1vw;
+    --w: min(calc((100vw - 3vw) / var(--cols) - var(--gap)), calc((80lvh / 6 - var(--gap)) * 9 / 14.6));
+  }
+  .s10-film {
+    border-radius: 6px;
+  }
+  .s10-title {
+    font-size: min(20vw, 20lvh);
+  }
+}
+.scene-10.is-static {
+  padding: 10vh 4vw;
+  background: #040406;
+}
+.is-static :is(.s10-view, .s10-title) {
+  position: static;
+  translate: none;
+  margin: 0 auto 32px;
+}
+.is-static .s10-shade {
+  display: none;
+}

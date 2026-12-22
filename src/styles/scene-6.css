@@ -1,0 +1,216 @@
+/* Scene 6: real estate */
+.scene-6 {
+  --ph: 62lvh;
+  background: #fff;
+}
+
+.s6-view,
+.s6-world {
+  position: absolute;
+  inset: 0;
+}
+
+.s6-view {
+  overflow: hidden;
+}
+
+.s6-world {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.s6-plan {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1200px;
+  margin-left: -600px;
+  background: repeat-y center bottom / 1200px 560px;
+  transform-origin: 50% 0;
+}
+
+.s6-fog {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, #fff 100%),
+    linear-gradient(#fff 43%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0) 70%);
+}
+
+.s6-view--phones {
+  pointer-events: none;
+}
+
+.s6-slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--ph) * 9 / 19.5);
+  height: var(--ph);
+  margin-left: calc(var(--ph) * 9 / 19.5 / -2);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+
+.s6-slot .phone-wrap {
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+/* The plot each phone stands on, outlined like the maps in the films */
+.s6-plot {
+  position: absolute;
+  bottom: 0;
+  left: -18%;
+  width: 136%;
+  height: 34%;
+  border: 4px solid var(--c-yellow);
+  border-radius: 6px;
+  background: rgba(255, 214, 10, 0.22);
+  box-shadow: 0 0 26px rgba(255, 190, 0, 0.55);
+  transform-origin: 50% 100%;
+  transform: translateZ(70px) rotateX(90deg);
+}
+
+/* The client's logo on each of their films */
+.s6-badge {
+  position: absolute;
+  top: -5%;
+  width: 40%;
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgba(6, 18, 46, 0.35);
+  transform: translateZ(34px);
+  pointer-events: none;
+}
+.s6-badge--left {
+  left: -17%;
+}
+.s6-badge--right {
+  right: -17%;
+}
+
+.s6-coin {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #fff,
+    0 3px 0 6px #b9c3d6,
+    0 30px 50px rgba(6, 18, 46, 0.35);
+  pointer-events: none;
+  will-change: transform;
+}
+.s6-coin img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.s6-title {
+  position: absolute;
+  top: 11%;
+  left: 0;
+  right: 0;
+  font-weight: 400;
+  text-align: center;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.s6-title__big {
+  display: block;
+  color: var(--c-royal);
+  font: 400 min(15.5vw, 31lvh) / 1 var(--f-anton);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.s6-title__small {
+  position: relative;
+  display: block;
+  margin: -0.52em 0 0 3.3em;
+  color: #0b0b0b;
+  font: italic 400 min(9vw, 18lvh) / 1 var(--f-serif);
+  letter-spacing: -0.04em;
+}
+
+.s6-role {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  margin: 0 0 0 -8.2em;
+  width: 16.4em;
+  padding: 0.72em 0;
+  border-radius: 999px;
+  color: #06122e;
+  font: 500 clamp(17px, 1.6vw, 24px) / 1.2 var(--f-sans);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.s6-role strong {
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .scene-6 {
+    --ph: min(56lvh, 122vw);
+  }
+  .s6-title {
+    top: 11%;
+  }
+  .s6-title__big {
+    font-size: 23vw;
+  }
+  .s6-title__small {
+    margin: -0.45em 0 0 1.6em;
+    font-size: 15vw;
+  }
+}
+
+.scene-6.is-static {
+  padding: 12vh 5vw;
+}
+.is-static .s6-view--ground,
+.is-static .s6-fog,
+.is-static .s6-plot {
+  display: none;
+}
+.is-static .s6-coin {
+  position: static;
+  width: 220px;
+  margin: 32px auto;
+}
+.is-static .s6-title,
+.is-static .s6-view,
+.is-static .s6-world,
+.is-static .s6-slot,
+.is-static .s6-role {
+  position: static;
+  margin: 0 auto;
+}
+.is-static .s6-world {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin: 40px 0;
+}
+.is-static .s6-slot {
+  --ph: 420px;
+  margin: 0;
+}
+
+/* Narrow screens: the phones pass close to the title, so the logo sits lower and smaller */
+@media (max-width: 768px) {
+  .s6-badge {
+    top: 8%;
+    width: 30%;
+  }
+  .s6-badge--left {
+    left: -9%;
+  }
+  .s6-badge--right {
+    right: -9%;
+  }
+}

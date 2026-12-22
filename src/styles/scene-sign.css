@@ -1,0 +1,108 @@
+/* The factory sign */
+.scene-sign {
+  overflow: hidden;
+  background: #07080a;
+}
+.sg-shot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.sg-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sg-crop {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.sg-shade {
+  position: absolute;
+  inset: 0 0 62%;
+  background: linear-gradient(rgba(4, 5, 8, 0.75), rgba(4, 5, 8, 0));
+  pointer-events: none;
+}
+.sg-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sg-track polygon {
+  fill: none;
+  stroke: var(--c-yellow);
+  stroke-width: 2.5px;
+  stroke-dasharray: 1;
+}
+.scene-sign .sg-point {
+  position: absolute;
+  margin: -22px 0 0 -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sg-point::after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  background:
+    linear-gradient(var(--c-yellow), var(--c-yellow)) center / 2.5px 100% no-repeat,
+    linear-gradient(var(--c-yellow), var(--c-yellow)) center / 100% 2.5px no-repeat;
+}
+.sg-lines {
+  position: absolute;
+  top: 12lvh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #fff;
+  font: 800 min(6.2vw, 12.5lvh) / 1 var(--f-mont);
+  letter-spacing: -0.055em;
+  text-align: center;
+  pointer-events: none;
+}
+.sg-lines > span {
+  position: absolute;
+  inset: 0 4vw auto;
+  text-wrap: balance;
+}
+.sg-watch {
+  position: absolute;
+  bottom: 4lvh;
+  left: 50%;
+  width: 12.4em;
+  margin-left: -6.2em;
+  padding: 0.85em 0;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: 600 clamp(16px, 1.35vw, 21px) / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .sg-lines {
+    top: 12lvh;
+    font-size: min(11.6vw, 8lvh);
+  }
+}
+.scene-sign.is-static {
+  height: 100vh;
+}
+.is-static :is(.sg-track, .sg-point),
+.is-static .sg-lines > span:not(:last-child) {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .sg-lines > span:last-child {
+    inset-inline: 2vw;
+    font-size: 9.8vw;
+  }
+}

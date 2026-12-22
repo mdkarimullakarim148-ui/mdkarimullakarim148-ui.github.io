@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Mohammed Karimulla — Scroll-Driven Motion Showreel
+   ========================================================================== */
+
+:root {
+  --c-sky: #1e86c8;
+  --c-white: #ffffff;
+  --c-red: #c4121a;
+  --c-yellow: #ffd60a;
+  --c-royal: #17368c;
+  --c-navy: #03205c;
+  --c-black: #000000;
+  --c-green: #39ff14;
+
+  --f-cloud: 'Bagel Fat One', cursive;
+  --f-anton: 'Anton', sans-serif;
+  --f-serif: 'Instrument Serif', serif;
+  --f-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mont: 'Montserrat', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--c-black);
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100svh;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+
+/* Always-visible minimal top navigation */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 32px;
+  pointer-events: none;
+  color: var(--c-white);
+  transition: color 0.35s ease;
+}
+
+.site-nav.is-dark {
+  color: var(--c-black);
+}
+
+.site-nav__brand,
+.site-nav__link {
+  pointer-events: auto;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--f-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.site-nav__brand,
+.site-nav__links {
+  /* liquid glass pills, see glass.css */
+  margin: -8px -14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  opacity: 1;
+}
+
+.site-nav.is-dark .site-nav__brand,
+.site-nav.is-dark .site-nav__links {
+  background-color: rgba(255, 255, 255, 0.5); /* keeps black text readable over pictures */
+}
+
+.site-nav__brand:hover,
+.site-nav__link:hover {
+  opacity: 1;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    padding: 16px 20px;
+  }
+  .site-nav__links {
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   Scene Shell & Performance
+   ========================================================================== */
+.scene-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* All scenes are stacked here. The track only gives the page its scroll length. */
+.stage-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* buildStage() hides every scene that is not on screen */
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scene__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Film grain overlay for sky & cinematic scenes */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+/* Word Reveal Helpers */
+.word-mask {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.reveal-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* ==========================================================================
+   Reusable Realistic CSS 3D Phone (9 : 19.5)
+   ========================================================================== */
+.phone-wrap {
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  user-select: none;
+}
+
+.phone-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.phone-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 13% / 6%;
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, #d8dce3 0%, #6d737d 35%, #2e3239 65%, #b2b8c2 100%);
+  padding: 3.2%;
+  box-shadow:
+    0 24px 60px -12px var(--phone-shadow, rgba(23, 54, 140, 0.35)),
+    0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Stacked layers for real 3D thickness during rotation */
+.phone-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #8b919c 0%, #3d4149 50%, #7d838e 100%);
+  pointer-events: none;
+}
+
+.phone-edge--1 {
+  transform: translateZ(-2px);
+}
+.phone-edge--2 {
+  transform: translateZ(-4px);
+}
+.phone-edge--3 {
+  transform: translateZ(-6px);
+}
+.phone-edge--back {
+  transform: translateZ(-8px);
+  background: #1b1d22;
+}
+
+.phone-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 11.2% / 5.1%;
+  background: #08090b;
+  padding: 2.6%;
+  overflow: hidden;
+  transform: translateZ(1px);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9.6% / 4.4%;
+  overflow: hidden;
+  background: #000000;
+}
+
+.phone-screen video,
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.phone-island {
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 3.2%;
+  border-radius: 999px;
+  background: #000000;
+  z-index: 3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.phone-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 28%,
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Fullscreen Video Player, shaped to the film Modal
+   ========================================================================== */
+.fs-player {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.fs-player.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fs-player__frame {
+  position: relative;
+  /* --shape is width divided by height of the film that is open */
+  width: min(92vw, calc(min(86svh, 820px) * var(--shape, 0.5625)));
+  aspect-ratio: var(--shape, 0.5625);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+  transform: scale(0.92);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-player.is-open .fs-player__frame {
+  transform: scale(1);
+}
+
+.fs-player__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Caption on the left, the link to the post on the right */
+.fs-player__bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.fs-player__insta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px 7px 10px;
+  border-radius: 999px;
+  background-color: rgba(0, 10, 30, 0.35);
+  color: #fff;
+  font: 600 13px / 1 var(--f-sans);
+  text-decoration: none;
+  pointer-events: auto;
+}
+.fs-player__insta[hidden] {
+  display: none;
+}
+.fs-player__insta svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.fs-player__insta:focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+
+.fs-player__caption {
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(0, 10, 30, 0.35);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.fs-player__close {
+  position: fixed;
+  z-index: 1;
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fs-player__close:hover {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .stage-fixed {
+    position: relative;
+    height: auto;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    height: auto !important;
+    min-height: 100svh;
+    visibility: visible !important;
+  }
+  .reveal-word {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

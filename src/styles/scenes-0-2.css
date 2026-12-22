@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Phase 2: Scenes 0, 1, and 2
+   ========================================================================== */
+
+/* Shared Sky Backdrop Layer for Scenes 1 & 2 */
+.sky-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  max-width: none; /* the global img rule would cap it and leave a gap */
+  height: 108%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scene 0: Black Opener
+   ========================================================================== */
+/* Transparent: scene 1 shows through as .scene-0__black fades */
+.scene-0 {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scene-0__black {
+  position: absolute;
+  inset: 0;
+  background: var(--c-black);
+}
+
+.scene-0__center {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.scene-0__title {
+  font-family: var(--f-sans);
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--c-white);
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+/* ==========================================================================
+   Scene 1: Cloud Words
+   ========================================================================== */
+.scene-1 {
+  background: var(--c-sky);
+  z-index: 2;
+}
+
+.scene-1__clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.s1-cloud-slot {
+  position: absolute;
+  will-change: transform, opacity, filter;
+}
+
+.s1-cloud-float {
+  width: 100%;
+}
+
+.s1-cloud-slot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4 depth layers framing the edges like 01-cloud-words.jpg */
+.s1-cloud--tl {
+  top: -8%;
+  left: -10%;
+  width: clamp(260px, 38vw, 620px);
+  z-index: 1;
+  filter: blur(2px);
+  opacity: 0.92;
+}
+
+.s1-cloud--tr {
+  top: -6%;
+  right: -12%;
+  width: clamp(280px, 42vw, 680px);
+  z-index: 1;
+  filter: blur(1.5px);
+  opacity: 0.94;
+}
+
+.s1-cloud--ml {
+  top: 26%;
+  left: -14%;
+  width: clamp(220px, 30vw, 480px);
+  z-index: 2;
+  opacity: 0.95;
+}
+
+.s1-cloud--mr {
+  top: 44%;
+  right: -8%;
+  width: clamp(160px, 22vw, 340px);
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.s1-cloud--bl {
+  bottom: -10%;
+  left: -8%;
+  width: clamp(300px, 44vw, 720px);
+  z-index: 4;
+}
+
+.s1-cloud--br {
+  bottom: -12%;
+  right: -10%;
+  width: clamp(320px, 46vw, 760px);
+  z-index: 4;
+}
+
+/* Center stacked typography */
+.scene-1__text-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.scene-1__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.cloud-line {
+  font-family: var(--f-cloud);
+  font-size: min(7.6vw, 11lvh);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--c-white);
+  margin-top: -0.04em;
+  will-change: transform, opacity, filter;
+}
+
+.cloud-line canvas {
+  display: block;
+  max-width: none;
+}
+
+.cloud-line:first-child {
+  margin-top: 0;
+}
+
+.red-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(10px, 1.5vw, 22px);
+}
+
+.red-line {
+  font-family: var(--f-anton);
+  font-size: min(8.8vw, 12.5lvh);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--c-red);
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  will-change: transform, opacity, filter;
+}
+
+/* Dense cloud-pass transition overlay */
+.cloud-pass-overlay {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  max-width: none;
+  height: 130%;
+  object-fit: cover;
+  z-index: 10;
+  opacity: 0;
+  filter: brightness(1.14) saturate(0.6);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Scene 2: This Is Me
+   ========================================================================== */
+.scene-2 {
+  background: var(--c-sky);
+  z-index: 2;
+}
+
+.scene-2__parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Huge yellow headline behind his head */
+.scene-2__headline-wrap {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96vw;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene-2__hi {
+  font-family: var(--f-sans);
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 500;
+  color: var(--c-white);
+  margin-bottom: clamp(4px, 0.8vh, 10px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.scene-2__name {
+  font-family: var(--f-anton);
+  font-size: min(14.5vw, 25lvh);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--c-yellow);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Central hero. Sized by screen height so his head always meets the bottom of the name
+   and the TVs always stand on the cloud, which is behind them. */
+.scene-2__hero {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.scene-2__me-wrap {
+  position: absolute;
+  left: 50%;
+  top: 27%;
+  height: 58%;
+  aspect-ratio: 1;
+  margin-left: -29lvh;
+  z-index: 1;
+  will-change: transform, opacity, filter;
+}
+
+.scene-2__me-img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  filter: drop-shadow(0 10px 14px rgba(3, 32, 92, 0.25));
+}
+
+/* Soft shadows on the cloud, where the TVs and the shoe touch it */
+.scene-2__contact {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(closest-side, rgba(24, 36, 70, 0.75), transparent) 0% 97.5% / 36% 9% no-repeat,
+    radial-gradient(closest-side, rgba(24, 36, 70, 0.6), transparent) 36% 87.5% / 36% 8% no-repeat,
+    radial-gradient(closest-side, rgba(24, 36, 70, 0.75), transparent) 100% 89% / 42% 9% no-repeat,
+    radial-gradient(closest-side, rgba(24, 36, 70, 0.7), transparent) 65% 102% / 26% 6% no-repeat;
+  filter: blur(4px);
+}
+
+.scene-2__main-cloud {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 128lvh;
+  margin-left: -64lvh;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.scene-2__main-cloud img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  filter: brightness(1.1);
+}
+/* A second layer fills the thin underside of the first, right where the TVs stand */
+.scene-2__main-cloud .scene-2__cloud-low {
+  position: absolute;
+  top: 25%;
+  left: 12%;
+  width: 76%;
+  scale: -1 1;
+}
+
+.scene-2__subtitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 94%;
+  z-index: 5;
+  padding: 0 20px;
+  font-family: var(--f-sans);
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 500;
+  color: var(--c-white);
+  text-align: center;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(3, 32, 92, 0.45);
+}
+
+.mobile-break {
+  display: none;
+}
+
+/* 5 smaller copies of Mohammed behind small clouds at different depths */
+
+
+
+
+
+
+
+
+
+/* White cloud flood at end of Scene 2 -> Scene 3 */
+.scene-2__white-flood {
+  position: absolute;
+  inset: 0;
+  background: var(--c-white);
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .mobile-break {
+    display: inline;
+  }
+  .cloud-line {
+    font-size: 15vw;
+  }
+  .red-line {
+    font-size: 19vw;
+  }
+  .scene-2__headline-wrap {
+    top: 9%;
+  }
+  .scene-2__name {
+    font-size: min(22vw, 12lvh);
+  }
+  .scene-2__me-wrap {
+    top: 34%;
+    height: auto;
+    width: 84vw;
+    margin-left: -42vw;
+  }
+  .scene-2__main-cloud {
+    top: calc(34% + 42vw);
+    width: 176vw;
+    margin-left: -88vw;
+  }
+}
+
+/* Mohammed and his cloud drift together, gently */
+.scene-2__me-img,
+.scene-2__contact,
+.scene-2__main-cloud img {
+  animation: s2-float 5.2s ease-in-out infinite;
+}
+@keyframes s2-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-2__me-img,
+  .scene-2__contact,
+  .scene-2__main-cloud img {
+    animation: none;
+  }
+}
+
+/* Tools orbiting Karimulla, see src/components/ToolOrbit.ts. No transform or z-index on the
+   orbit itself: its icons and ring halves stack in front of and behind the photo one by one. */
+.s2-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.s2-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  z-index: 0;
+}
+.s2-ring--front {
+  z-index: 3;
+}
+.s2-ring__glow {
+  stroke: rgba(150, 214, 255, 0.5);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 120 220;
+  filter: blur(3px);
+}
+.s2-ring__line {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.6;
+}
+.s2-tool {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5lvh;
+  height: 12.5lvh;
+  will-change: transform, opacity;
+}
+.s2-tool img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 12px rgba(3, 32, 92, 0.35));
+}
+@media (max-width: 768px) {
+  .s2-tool {
+    width: 15.5vw;
+    height: 15.5vw;
+  }
+}
