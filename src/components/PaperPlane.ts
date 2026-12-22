@@ -32,21 +32,11 @@ const ABOUT = `
   <div class="pp-about">
     <div class="pp-about__top"><span>About</span><span>Hyderabad, Telangana</span><span>Since 2019</span></div>
     <div class="pp-about__main">
-      <div class="pp-about__intro">
-        <h3 class="pp-about__head">Visual stories that connect, engage and drive results.</h3>
-        <p class="pp-about__body">I’m Mohammed Karimulla, a video editor and designer. For over seven years I’ve helped creators and brands make reels, long videos, ads, motion graphics and brand identities, mixing creativity, strategy and modern tools, AI included.</p>
-        <div class="pp-about__tools" aria-label="Tools">
-          <i style="--c:#9999ff;--b:#00005b">Pr</i><i style="--c:#9999ff;--b:#00005b">Ae</i><i style="--c:#31a8ff;--b:#001e36">Ps</i><i style="--c:#ff9a00;--b:#330000">Ai</i><i style="--c:#fff;--b:#1e1e1e">Fg</i><i style="--c:#fff;--b:#10a37f">AI</i>
-        </div>
+      <h3 class="pp-about__head">Visual stories that connect, engage and drive results.</h3>
+      <p class="pp-about__body">I’m Mohammed Karimulla, a video editor and designer. For over seven years I’ve helped creators and brands make reels, long videos, ads, motion graphics and brand identities, mixing creativity, strategy and modern tools, AI included.</p>
+      <div class="pp-about__tools" aria-label="Tools">
+        <i style="--c:#9999ff;--b:#00005b">Pr</i><i style="--c:#9999ff;--b:#00005b">Ae</i><i style="--c:#31a8ff;--b:#001e36">Ps</i><i style="--c:#ff9a00;--b:#330000">Ai</i><i style="--c:#fff;--b:#1e1e1e">Fg</i><i style="--c:#fff;--b:#10a37f">AI</i>
       </div>
-      <ol class="pp-about__jobs">
-        <li><b>2024</b><span><strong>DesignDart</strong>Co-founder and creative director</span></li>
-        <li><b>2023</b><span><strong>Life Histo.com</strong>Design team lead</span></li>
-        <li><b>2022</b><span><strong>Soulpage IT Solutions</strong>UI/UX designer</span></li>
-        <li><b>2020</b><span><strong>Vovconnect</strong>Graphic and motion designer</span></li>
-        <li><b>2019</b><span><strong>Ivin Strategies</strong>Graphic design intern</span></li>
-        <li class="pp-about__edu"><b>2019</b><span><strong>Arena Animation</strong>Diploma in multimedia</span></li>
-      </ol>
     </div>
     <ul class="pp-about__does">
       <li>Video editing</li><li>Motion graphics</li><li>UGC ads</li><li>Meta and Google ads</li><li>Scripts</li><li>Branding</li><li>AI videos</li>
@@ -123,8 +113,6 @@ export function initPaperPlane(): void {
   content
     .fromTo(sheet.querySelectorAll('.pp-about__top span'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, stagger: 0.05 }, 0)
     .fromTo(sheet.querySelector('.pp-about__body'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.3)
-    .fromTo(sheet.querySelector('.pp-about__jobs'), { '--line': 0 }, { '--line': 1, duration: 0.55, ease: 'power1.inOut' }, 0.2)
-    .fromTo(sheet.querySelectorAll('.pp-about__jobs li'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, stagger: 0.06 }, 0.25)
     .fromTo(sheet.querySelectorAll('.pp-about__tools i'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, stagger: 0.04, ease: 'back.out(2)' }, 0.5)
     .fromTo(sheet.querySelectorAll('.pp-about__does li'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, stagger: 0.03 }, 0.62);
   content.set({}, {}, 1);
