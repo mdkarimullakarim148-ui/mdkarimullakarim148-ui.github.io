@@ -154,6 +154,11 @@ a {
   overflow: hidden;
   /* buildStage() hides every scene that is not on screen */
 }
+/* While the page is being built only the first scene is drawn. All 13 at once took more memory
+   than an iPhone can spare. buildStage() then shows each one with an inline style. */
+.scene:not(#scene-0) {
+  visibility: hidden;
+}
 .scene.is-parked {
   display: none;
 }
