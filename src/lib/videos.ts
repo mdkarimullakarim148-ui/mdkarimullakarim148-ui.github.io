@@ -9,6 +9,15 @@ export function initVideos(): void {
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.lazy-video'));
   let warmed = false;
 
+  // Safari drops the poster while a clip is loading or unloaded, which left a black screen.
+  // The same picture behind the video fills that gap.
+  videos.forEach((v) => {
+    if (!v.poster) return;
+    v.style.backgroundImage = `url("${v.poster}")`;
+    v.style.backgroundSize = 'cover';
+    v.style.backgroundPosition = v.style.objectPosition || '50% 50%';
+  });
+
   // Every loaded video holds a decoder and memory. Scrolling the site up and down loads them all,
   // and past a point the browser starts drawing some of them black, so the ones left behind are
   // unloaded again (their poster comes back) and only the most recent few stay ready.
