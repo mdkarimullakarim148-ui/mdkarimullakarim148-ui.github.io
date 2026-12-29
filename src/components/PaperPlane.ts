@@ -33,13 +33,13 @@ const ABOUT = `
     <div class="pp-about__top"><span>About</span><span>Hyderabad, Telangana</span><span>Since 2019</span></div>
     <div class="pp-about__main">
       <h3 class="pp-about__head">Visual stories that connect, engage and drive results.</h3>
-      <p class="pp-about__body">I’m Mohammed Karimulla, a video editor and designer. For over seven years I’ve helped creators and brands make reels, long videos, ads, motion graphics and brand identities, mixing creativity, strategy and modern tools, AI included.</p>
+      <p class="pp-about__body">I’m Mohammed Karimulla, a video editor, designer and digital marketer. For over seven years I’ve helped creators and brands with reels, ads, motion graphics and brand identities. I also plan the marketing and write the organic content.</p>
       <div class="pp-about__tools" aria-label="Tools">
         <i style="--c:#9999ff;--b:#00005b">Pr</i><i style="--c:#9999ff;--b:#00005b">Ae</i><i style="--c:#31a8ff;--b:#001e36">Ps</i><i style="--c:#ff9a00;--b:#330000">Ai</i><i style="--c:#fff;--b:#1e1e1e">Fg</i><i style="--c:#fff;--b:#10a37f">AI</i>
       </div>
     </div>
     <ul class="pp-about__does">
-      <li>Video editing</li><li>Motion graphics</li><li>UGC ads</li><li>Meta and Google ads</li><li>Scripts</li><li>Branding</li><li>AI videos</li>
+      <li>Video editing</li><li>Motion graphics</li><li>Branding</li><li>Digital marketing</li><li>Meta and Google ads</li><li>Organic content writing</li><li>Scripts</li><li>UGC ads</li><li>AI videos</li>
     </ul>
   </div>`;
 

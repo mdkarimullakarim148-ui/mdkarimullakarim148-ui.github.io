@@ -11,6 +11,8 @@ const NEEDS: [string, string][] = [
   ['Ad film', 'Hi Karimulla, I need an ad film for my brand.'],
   ['Event video', 'Hi Karimulla, I need a video for my event.'],
   ['Graphics', 'Hi Karimulla, I need graphics for my brand.'],
+  ['Marketing', 'Hi Karimulla, I need digital marketing for my brand.'],
+  ['Content writing', 'Hi Karimulla, I need organic content written for my brand.'],
 ];
 const PHONE = '+919391244976';
 const PHONE_SHOWN = '+91 93912 44976';
@@ -27,7 +29,6 @@ export const bookAt = (p: number) => (p / BOOK_END) * BOOK_SPLIT;
 export const callAt = (q: number) => BOOK_SPLIT + q * (1 - BOOK_SPLIT);
 const EMAIL = 'mdkarimullakarim148@gmail.com';
 const INSTAGRAM = 'mohammed_karimulla0902';
-const BEHANCE = 'behance.net/mohammakarimul';
 
 // Pages of the book that turn before the cover closes; each lands showing a printed film
 const LEAF_COUNT = 5;
@@ -77,7 +78,7 @@ export function renderSceneBook(container: HTMLElement): void {
           <div class="bk-face bk-cover">
             <div class="bk-cv">
               <div class="bk-spine" aria-hidden="true"><span>Mohammed Karimulla</span></div>
-              <div class="bk-top"><span>Mohammed Karimulla</span><span class="bk-top__role">Video editor and motion designer</span><span>Hyderabad, India</span></div>
+              <div class="bk-top"><span>Mohammed Karimulla</span><span class="bk-top__role">Video editor, designer and digital marketer</span><span>Hyderabad, India</span></div>
               <div class="bk-mid">
                 <h2 class="bk-head">Let’s make your content next.</h2>
                 <p class="bk-ask" id="bk-ask">What do you need?</p>
@@ -92,7 +93,6 @@ export function renderSceneBook(container: HTMLElement): void {
               <ul class="bk-index">
                 <li><a href="mailto:${EMAIL}"><span>Email</span><b>${EMAIL}</b></a></li>
                 <li><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener"><span>Instagram</span><b>@${INSTAGRAM}</b></a></li>
-                <li><a href="https://www.${BEHANCE}" target="_blank" rel="noopener"><span>Behance</span><b>${BEHANCE}</b></a></li>
               </ul>
             </div>
           </div>

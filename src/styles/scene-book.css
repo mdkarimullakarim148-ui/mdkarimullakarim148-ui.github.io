@@ -340,7 +340,8 @@
 }
 /* What the visitor needs: each choice opens WhatsApp with the message written */
 .bk-needs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
   gap: 1.3cqw;
   margin: 0;
   padding: 0;
@@ -463,14 +464,13 @@
     font-size: 3.6cqw;
   }
   .bk-needs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 1.4cqw;
     width: 100%;
   }
   .bk-needs a {
     height: 10.4cqw;
-    font-size: 4.6cqw;
+    padding: 0 1.8cqw;
+    font-size: 3.9cqw;
   }
   .bk-wa {
     justify-content: center;

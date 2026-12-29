@@ -16,7 +16,7 @@ export function renderScenes0To2(container: HTMLElement): void {
       <div class="scene-0__center">
         <div class="scene-0__title s0-id">
           <h1 class="s0-name">Mohammed Karimulla</h1>
-          <p class="s0-role">Video editor &amp; motion designer</p>
+          <p class="s0-role">Video editor, designer &amp; digital marketer</p>
           <button type="button" class="s0-cta" data-open-work>See work</button>
         </div>
       </div>
@@ -94,7 +94,7 @@ export function renderScenes0To2(container: HTMLElement): void {
           <i class="scene-2__contact" aria-hidden="true"></i>
           <img class="scene-2__me-img" src="/media/me-tvs.webp" alt="Mohammed Karimulla sitting on four vintage TVs" />
         </div>
-        <p class="scene-2__subtitle">Video editor, motion designer, storyteller</p>
+        <p class="scene-2__subtitle">Video editor, designer, digital marketer, content writer</p>
       </div>
 
       <img class="cloud-pass-overlay s2-pass-in" src="/gen/cloud-pass.webp" alt="" aria-hidden="true" />
