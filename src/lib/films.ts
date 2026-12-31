@@ -10,6 +10,7 @@ export const GROUPS: FilmGroup[] = [
     key: 'property',
     name: 'Real estate',
     films: [
+      ['bluebay', 'Vizag Property Finder, Blue Bay Beach Corridor'],
       ['subhakari', 'Vizag Property Finder, Subhakari flats'],
       ['greenfields', 'Vizag Property Finder, Green Fields'],
       ['vaibhav', 'Vizag Property Finder, Vaibhav Residency'],

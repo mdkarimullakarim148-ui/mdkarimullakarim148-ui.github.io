@@ -26,6 +26,7 @@ const FILTERS: [Kind | 'all', string][] = [
 ];
 
 const PROJECTS: Project[] = [
+  { id: 'bluebay', client: 'Vizag Property Finder', what: 'Blue Bay Beach Corridor, drone film', kinds: ['property', 'motion'], loop: true },
   { id: 'chro', client: 'CHRO Properties', what: 'Land explainer with motion graphics', kinds: ['property', 'motion'], loop: true },
   { id: 'r-abhiram', client: 'Ralla', what: 'Abhiram’s story, customer film', kinds: ['brand'], loop: true },
   { id: 'fomo1', client: 'FOMO Icepops', what: 'Reel, how did we end up here', kinds: ['brand'], loop: true },

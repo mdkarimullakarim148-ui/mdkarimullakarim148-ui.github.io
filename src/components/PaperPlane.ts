@@ -147,6 +147,7 @@ export function initPaperPlane(): void {
   const tour: [string, number[], typeof right][] = [
     ['scene-3', [0.3, 0.8], { ...right, x: 92, y: 13 }], // above the phones
     ['scene-6', [0.25, 0.9], narrow ? away : right],
+    ['scene-wide', [0.12, 0.92], away], // the film fills the screen
     ['scene-7', [0.2, 0.85], { ...left, x: 9, y: 78 }], // under the headline
     ['scene-fomo', [0.2, 0.82], narrow ? away : { ...right, x: 94, y: 31 }], // between the headline and the ice pops
     ['scene-gz', [0.2, 0.85], { ...right, x: narrow ? 88 : 93, y: narrow ? 26 : 12 }], // above the noticeboard

@@ -23,6 +23,9 @@ const VPF_LOGO = '/media/vpf-logo.webp';
 /** Also the phone at the end of scene 5 */
 export const LAST_FILM = { id: 'subhakari', label: 'Vizag Property Finder, Subhakari flats' };
 
+/** Where the last phone comes to rest (screen px): the wide film picks it up from here */
+export const lastPhone = { height: 0, middle: 0 };
+
 /** One 1200 x 560 piece of the plan: road, four plots, side lanes. It repeats along the road. */
 export function planTile(): string {
   const greens = ['#dcefd2', '#cfe8c4', '#e6f3dc', '#d5ecd0', '#e0eed0', '#cbe6cb'];
@@ -181,6 +184,8 @@ export function initScene6(): SceneConfig[] {
   // The client's logo rolls in along the ground like a coin and stops beside the last phone
   const coin = $('.s6-coin');
   const near = depthOfField / (depthOfField - (end - far)); // how much bigger the last phone ends up
+  lastPhone.height = ph * near;
+  lastPhone.middle = eye + (ground - ph / 2 - eye) * near;
   const size = mobile ? pw * 0.58 : vh * 0.36;
   const stop = mobile ? Math.max(10, scene.offsetWidth / 2 - (pw * near) / 2 - size * 0.42) : scene.offsetWidth / 2 - (pw * near) / 2 - size * 1.2;
   const base = eye + (ground - eye) * near - (mobile ? ph * 0.2 : ph * 0.05);

@@ -1,0 +1,121 @@
+/* The wide drone film */
+.wd-sea {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0c4a86 0%, #2a7fb6 55%, #5fa6c9 100%);
+}
+.wd-head {
+  position: absolute;
+  top: 9lvh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #fff;
+  font-weight: 400;
+  text-align: center;
+  pointer-events: none;
+}
+.wd-head__big {
+  display: block;
+  font: 400 min(9vw, 16lvh) / 1.1 var(--f-anton);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wd-head__small {
+  display: block;
+  margin-top: -0.12em;
+  font: italic 400 min(4.8vw, 8.5lvh) / 1.1 var(--f-serif);
+  letter-spacing: -0.035em;
+}
+.wd-film {
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #0b0b0d;
+  cursor: pointer;
+  will-change: transform;
+}
+.wd-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wd-film:focus-visible,
+.wd-watch:focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: -6px;
+}
+.wd-foot {
+  position: absolute;
+  bottom: 4lvh;
+  left: 24px;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.wd-foot > * {
+  margin: 0;
+  padding: 0.8em 1.25em;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: 500 clamp(14px, 1.15vw, 18px) / 1.2 var(--f-sans);
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 6px rgba(0, 16, 50, 0.55);
+  white-space: nowrap;
+}
+.wd-role strong {
+  font-weight: 700;
+}
+.wd-watch {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .wd-head {
+    top: 15lvh;
+  }
+  .wd-head__big {
+    font-size: 16.5vw;
+  }
+  .wd-head__small {
+    font-size: 10.5vw;
+  }
+  .wd-foot {
+    left: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+.scene-wide.is-static {
+  padding: 12vh 5vw;
+  background: #0c4a86;
+}
+.is-static .wd-sea {
+  display: none;
+}
+.is-static :is(.wd-head, .wd-film, .wd-foot) {
+  position: static;
+  margin: 0 0 28px;
+}
+.is-static .wd-film {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* Keeps the menu readable over a pale sky */
+.wd-shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16lvh;
+  background: linear-gradient(rgba(0, 22, 54, 0.42), rgba(0, 22, 54, 0));
+  pointer-events: none;
+}
+.is-static .wd-shade {
+  display: none;
+}

@@ -42,6 +42,7 @@ export function initVideos(): void {
   };
 
   const score = (v: HTMLVideoElement): number => {
+    if (v.dataset.play === '0') return 0; // its scene has not given the start yet
     if (getComputedStyle(v).visibility === 'hidden') return 0;
     const scene = v.closest<HTMLElement>('.scene');
     if (scene && Number(getComputedStyle(scene).opacity) < 0.05) return 0; // drawn ahead of a cut, not yet seen
@@ -55,6 +56,16 @@ export function initVideos(): void {
 
   const update = () => {
     const playerOpen = document.querySelector('.fs-player.is-open') !== null;
+    // These always begin at their first frame: fetched early, and wound back whenever they leave view
+    videos.forEach((v) => {
+      if (v.dataset.restart === undefined || playerOpen || document.hidden || score(v) > 0) return;
+      if (!v.paused) v.pause();
+      if (v.currentTime > 0) v.currentTime = 0;
+      if (v.closest('.scene')?.classList.contains('is-parked') === false && scrollY > innerHeight) {
+        v.preload = 'auto';
+        load(v);
+      }
+    });
     const ranked = videos
       .map((v) => ({ v, s: document.hidden || playerOpen ? 0 : score(v) }))
       .sort((a, b) => b.s - a.s);
