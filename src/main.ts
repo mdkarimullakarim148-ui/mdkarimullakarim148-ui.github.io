@@ -8,7 +8,6 @@ import './styles/scene-fomo.css';
 import './styles/scene-gz.css';
 import './styles/scene-8.css';
 import './styles/scene-9.css';
-import './styles/scene-sign.css';
 import './styles/scene-10.css';
 import './styles/scene-book.css';
 import './styles/guide.css';
@@ -24,7 +23,6 @@ import { renderSceneFomo, initSceneFomo } from './scenes/sceneFomo';
 import { renderSceneGround, initSceneGround } from './scenes/sceneGround';
 import { renderScene8, initScene8 } from './scenes/scene8';
 import { renderScene9, initScene9 } from './scenes/scene9';
-import { renderSceneSign, initSceneSign } from './scenes/sceneSign';
 import { renderScene10, initScene10 } from './scenes/scene10';
 import { renderSceneBook, initSceneBook } from './scenes/sceneBook';
 import { initScrollGuide } from './components/ScrollGuide';
@@ -64,7 +62,6 @@ function mountApp(): void {
   renderSceneGround(stage);
   renderScene8(stage);
   renderScene9(stage);
-  renderSceneSign(stage);
   renderScene10(stage);
   renderSceneBook(stage);
   initVideos();
@@ -75,7 +72,7 @@ function mountApp(): void {
   // Fonts must be ready before text is split or drawn as clouds
   Promise.all([document.fonts.load('220px "Bagel Fat One"'), document.fonts.ready]).then(() => {
     // Later scenes: add their configs to this list, in order
-    const scenes = [...initScenes0To2(), ...initScenes3To4(), ...initScene6(), ...initSceneWide(), ...initScene7(), ...initSceneFomo(), ...initSceneGround(), ...initScene8(), ...initScene9(), ...initSceneSign(), ...initScene10(), ...initSceneBook()];
+    const scenes = [...initScenes0To2(), ...initScenes3To4(), ...initScene6(), ...initSceneWide(), ...initScene7(), ...initSceneFomo(), ...initSceneGround(), ...initScene8(), ...initScene9(), ...initScene10(), ...initSceneBook()];
     if (scenes.length) {
       buildStage(scenes, (isDark) => nav.classList.toggle('is-dark', isDark));
       initPaperPlane();

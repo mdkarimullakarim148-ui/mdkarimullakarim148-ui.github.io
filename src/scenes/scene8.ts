@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { openDesignViewer } from '../components/DesignViewer';
 import { openFullscreenPlayer } from '../components/FullscreenPlayer';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
@@ -15,20 +16,24 @@ const STEPS = [
   { key: 'edit', tab: 'Editing', title: 'Then the edit.', text: 'The same shot, with colour, titles and rhythm.' },
 ];
 
-/** The cards in the brand hand and the posts they come from; img_index opens that slide of a carousel */
-const POSTS: [href: string, label: string][] = [
+/** The cards in the brand hand and the posts they come from; img_index opens that slide of a carousel.
+    A card without a post yet opens its picture here. The last card lies on top. */
+const POSTS: [href: string | null, label: string][] = [
   ['https://www.instagram.com/ralla_waterpurifiers/', 'Ralla’s page'],
   ['https://www.instagram.com/p/DgHOhVkEx8T/?img_index=1', 'Check these 5 things first'],
   ['https://www.instagram.com/p/DgRYnb9E-ux/?img_index=1', '5 water myths you probably still believe'],
   ['https://www.instagram.com/p/DgRYnb9E-ux/?img_index=2', 'Myth: if water looks clear, it’s safe'],
   ['https://www.instagram.com/p/DgRYnb9E-ux/?img_index=7', 'Know your water, with Ralla'],
+  [null, 'Ralla, New Year 2027 poster'],
 ];
 
 const HOOK = 'Don’t buy an RO water purifier before checking these 3 things.';
 
 const FILMS: [id: string, label: string][] = [
+  ['r-christmas', 'Our kind of Christmas'],
   ['r-source', 'Know your water source'],
   ['r-reviews', 'Checking reviews'],
+  ['r-taste', 'Why does it taste like this?'],
   ['r-customer', 'A customer answers'],
   ['r-walk', 'Office walk'],
   ['founder', 'The founder speaks'],
@@ -88,8 +93,11 @@ export function renderScene8(container: HTMLElement): void {
       <div class="s8-object s8-fan">
         ${POSTS.map(
           ([href, label], i) =>
-            `<a class="s8-post s8-post--${i}" href="${href}" target="_blank" rel="noopener" aria-label="${label}, on Instagram">
+            href
+              ? `<a class="s8-post" href="${href}" target="_blank" rel="noopener" aria-label="${label}, on Instagram">
               <img src="/media/ralla-c${i}.webp" alt="" loading="lazy" /></a>`
+              : `<button type="button" class="s8-post" data-design="ralla-c${i}.webp" aria-label="View ${label}">
+              <img src="/media/ralla-c${i}.webp" alt="" loading="lazy" /></button>`
         ).join('')}
       </div>
       <div class="s8-object s8-script glass" data-frost="6">
@@ -111,6 +119,9 @@ export function renderScene8(container: HTMLElement): void {
       </div>
     </section>
     `
+  );
+  container.querySelectorAll<HTMLButtonElement>('.s8-post[data-design]').forEach((b) =>
+    b.addEventListener('click', () => openDesignViewer([b.dataset.design!], b.getAttribute('aria-label')!.replace('View ', ''), b))
   );
   container.querySelectorAll<HTMLButtonElement>('.s8-film').forEach((b) =>
     b.addEventListener('click', () => openFullscreenPlayer(b.dataset.film!, b.dataset.label!, b))
@@ -169,8 +180,9 @@ export function initScene8(): SceneConfig[] {
   // 1. Brand: the posts open like a hand of cards
   show('.s8-fan', at[0], until[0] + 0.02);
   const spread = mobile ? 15 : 17;
-  $$('.s8-post').forEach((post, i) => {
-    const k = i - 2;
+  $$('.s8-post').forEach((post, i, all) => {
+    // From -2 on the left; the right end stays nearer the middle, so the top card is seen whole
+    const k = (i / (all.length - 1)) * (mobile ? 2.5 : 3.2) - 2;
     tl.fromTo(
       post,
       { y: '95lvh', x: 0, rotation: k * 4, scale: 0.9 },

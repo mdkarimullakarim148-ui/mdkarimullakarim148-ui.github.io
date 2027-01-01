@@ -153,7 +153,6 @@ export function initPaperPlane(): void {
     ['scene-gz', [0.2, 0.85], { ...right, x: narrow ? 88 : 93, y: narrow ? 26 : 12 }], // above the noticeboard
     ['scene-8', [0.2, 0.58], { ...left, x: 9, y: 74 }], // under the words; gone before the wall of films
     ['scene-9', [0.2, 0.85], { ...left, x: narrow ? 12 : 8, y: narrow ? 84 : 78 }], // under the side cards
-    ['scene-sign', [0.2, 0.9], right],
   ];
   // In and out by the corner on its own side; it only changes sides above the screen. Neighbouring
   // scenes overlap, so the way across is timed from one rest to the next, not inside either scene.
@@ -173,7 +172,10 @@ export function initPaperPlane(): void {
     K(id, a, spot.x, spot.y, { r: spot.r, b: spot.b, p: spot.p, k: 0.8, stop: true });
     K(id, b, spot.x, spot.y + 4, { r: spot.r, b: spot.b, p: spot.p, k: 0.8, stop: true });
   });
-  // The wall of films fills the screen, so it waits outside
+  // The wall of films fills the screen, so it waits outside. It leaves on its own
+  // side, clear of the last photo, and changes sides above the screen
+  K('scene-9', 0.92, -18, 62, { r: left.r, b: -30, k: 0.85, stop: true });
+  K('scene-9', 0.97, -18, -24, { r: left.r, k: 0.85, stop: true });
   K('scene-10', 0.1, 114, -20, { r: -240 });
   K('scene-10', 0.95, 114, -20, { r: -240 });
   // The ending: it dives with the falling films, circles the book and lands beside it

@@ -28,6 +28,8 @@ export const GROUPS: FilmGroup[] = [
     key: 'water',
     name: 'Water purifiers',
     films: [
+      ['r-christmas', 'Ralla, Our kind of Christmas'],
+      ['r-taste', 'Ralla, Why does it taste like this?'],
       ['r-source', 'Ralla, Know your water source'],
       ['r-reviews', 'Ralla, Checking reviews'],
       ['r-customer', 'Ralla, A customer answers'],
@@ -59,7 +61,6 @@ export const GROUPS: FilmGroup[] = [
       ['fomo4', 'FOMO Icepops, our generation'],
     ],
   },
-  { key: 'factory', name: 'Factories', films: [['krissm', 'Krissm, logo tracking on a drone shot']] },
   { key: 'food', name: 'Cafes', films: [['hyse', 'HySe Cafe']] },
   {
     key: 'craft',
@@ -82,6 +83,7 @@ export const GROUPS: FilmGroup[] = [
     name: 'Communities',
     films: [
       ['c-books', 'Ground Zero, Founders Books & Brew'],
+      ['c-drive6', 'Ground Zero, cleanup drive 6'],
       ['groundzero', 'Ground Zero, cleanup drive 5'],
       ['c-drive4', 'Ground Zero, cleanup drive 4'],
       ['c-walk', 'Ground Zero, women entrepreneurs walk'],

@@ -372,7 +372,10 @@ export function initSceneBook(): SceneConfig[] {
   let phone: import('../components/Telephone').Telephone | null = null;
   let loading = false;
   const phoneLayout = () =>
-    window.innerWidth < 769 ? { x: 0.77, y: 0.11, size: 0.25 } : { x: 0.83, y: 0.2, size: 0.42 };
+    window.innerWidth < 769
+      ? { x: 0.77, y: 0.11, size: 0.25 }
+      : // A squarer screen (a tablet on its side) leaves less room between the book and the telephone
+        { x: window.innerWidth / window.innerHeight < 1.5 ? 0.865 : 0.83, y: 0.2, size: 0.42 };
   const placeExtras = () => {
     const b = phone?.box();
     if (!b) return;

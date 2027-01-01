@@ -100,11 +100,53 @@ export function scrollNext(): void {
   lenis?.scrollTo(next, { duration: Math.min(5, 0.8 + screens * 0.9), easing: (t) => (1 - Math.cos(Math.PI * t)) / 2 });
 }
 
+/** True while a menu link is moving the page, so the gentle settle keeps its hands off */
+let jumping = false;
+/** A link pressed before the page was ready; it runs as soon as the stage is built */
+let pendingJump: string | null = null;
+let veil: HTMLElement | null = null;
+
+/**
+ * Menu links. A near scene is scrolled to. A far one is reached with a short fade instead of racing
+ * through every film on the way: that made the browser load them all, and when it stalled the page
+ * could stop half way.
+ */
 export function scrollToScene(id: string): void {
   const key = id.replace('#', '');
   const scene = scenes.find((s) => s.id === key);
-  if (scene && trigger) lenis?.scrollTo(scrollFor(scene), { duration: 1.6 });
-  else document.getElementById(key)?.scrollIntoView();
+  if (!scene || !trigger) {
+    if (reduced()) document.getElementById(key)?.scrollIntoView();
+    else pendingJump = id;
+    return;
+  }
+  if (!lenis || jumping) return;
+  const target = scrollFor(scene);
+  const screens = Math.abs(target - window.scrollY) / window.innerHeight;
+  if (screens < 0.02) return;
+  jumping = true;
+  if (screens < 2) {
+    const done = () => (jumping = false);
+    lenis.scrollTo(target, { duration: 1.2, force: true, lock: true, onComplete: done });
+    window.setTimeout(done, 1800);
+    return;
+  }
+  if (!veil) {
+    veil = document.createElement('div');
+    veil.className = 'jump-veil';
+    veil.setAttribute('aria-hidden', 'true');
+    document.body.append(veil);
+    void veil.offsetWidth; // so the first fade runs too
+  }
+  veil.classList.add('is-on');
+  window.setTimeout(() => {
+    lenis!.scrollTo(scrollFor(scene), { immediate: true, force: true });
+    ScrollTrigger.update();
+    trigger!.getTween()?.progress(1); // no catching up through the scenes in between
+    window.setTimeout(() => {
+      veil!.classList.remove('is-on');
+      jumping = false;
+    }, 140);
+  }, 240);
 }
 
 export function initScrollEngine(): Lenis {
@@ -182,6 +224,12 @@ export function buildStage(configs: SceneConfig[], onNav: (isDark: boolean) => v
   measure();
   ScrollTrigger.addEventListener('refresh', measure);
 
+  if (pendingJump) {
+    const id = pendingJump;
+    pendingJump = null;
+    requestAnimationFrame(() => scrollToScene(id));
+  }
+
   let wasDark: boolean | null = null;
   master.eventCallback('onUpdate', () => {
     const t = master.time();
@@ -207,10 +255,10 @@ function initSettle(l: Lenis): void {
   );
 
   l.on('scroll', () => {
-    if (settling) return;
+    if (settling || jumping) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      if (!trigger) return;
+      if (!trigger || jumping) return;
       const screen = (trigger.end - trigger.start) / total;
       for (const scene of scenes) {
         // Distances in screens. The pull never reaches further than a third of a screen.

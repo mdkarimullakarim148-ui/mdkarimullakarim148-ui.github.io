@@ -91,7 +91,15 @@
   width: 88%;
   aspect-ratio: 4 / 5;
   transform-origin: 50% 130%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+/* The poster keeps its own shape, so nothing on it is trimmed */
+.s8-post[data-design] {
+  aspect-ratio: 3 / 4;
 }
 /* The card picture moves inside the link, so the area under the pointer stays put while it lifts */
 .s8-post img {
@@ -340,12 +348,22 @@
     margin-left: -46vw;
     font-size: 13.5px;
   }
+  .s8-wall {
+    /* Starts under the menu, which the heading used to run into */
+    justify-content: flex-start;
+    padding-top: 62px;
+  }
   .s8-count {
-    font-size: 15vw;
+    margin-bottom: 0.8lvh;
+    font-size: min(14vw, 7.4lvh);
+    line-height: 0.95;
+  }
+  .s8-count > span {
+    display: block;
   }
   .s8-film {
-    width: 14lvh;
-    height: 24.5lvh;
+    width: 12.8lvh;
+    height: 22.4lvh;
     border-radius: 14px;
   }
 }

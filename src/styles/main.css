@@ -76,6 +76,21 @@ a {
   transition: color 0.35s ease;
 }
 
+/* Covers the page for a moment while a menu link moves it a long way; the menu stays on top */
+.jump-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #050507;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.jump-veil.is-on {
+  opacity: 1;
+  transition-duration: 0.22s;
+}
+
 .site-nav.is-dark {
   color: var(--c-black);
 }

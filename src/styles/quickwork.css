@@ -205,3 +205,133 @@
     transition: none;
   }
 }
+
+/* Design work, one picture at a time */
+.dv {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(6, 6, 8, 0.97);
+  color: #f4efe3;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.dv.is-open {
+  opacity: 1;
+}
+.dv[hidden] {
+  display: none;
+}
+.dv__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.dv__track::-webkit-scrollbar {
+  display: none;
+}
+.dv__slide {
+  display: grid;
+  flex: 0 0 100%;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 84px clamp(14px, 7vw, 110px) 92px;
+  box-sizing: border-box;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.dv__slide img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 12px;
+}
+.dv__caption {
+  position: absolute;
+  right: 0;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0 20px;
+  font: 400 15px / 1.35 var(--f-sans);
+  pointer-events: none;
+}
+.dv__caption b {
+  font-weight: 600;
+}
+.dv__caption span {
+  flex: none;
+  color: rgba(244, 239, 227, 0.66);
+}
+.dv :is(.dv__close, .dv__step) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(20, 20, 26, 0.5);
+  color: #fff;
+  cursor: pointer;
+}
+.dv .dv__close {
+  top: 20px;
+  right: 22px;
+  font: 400 24px / 1 var(--f-sans);
+}
+.dv .dv__step {
+  top: 50%;
+  translate: 0 -50%;
+}
+.dv__step--prev {
+  left: 22px;
+}
+.dv__step--next {
+  right: 22px;
+}
+.dv__step::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 2.5px 2.5px 0 0;
+  rotate: 45deg;
+  translate: -2px 0;
+}
+.dv__step--prev::before {
+  rotate: 225deg;
+  translate: 2px 0;
+}
+.dv__step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.dv.is-single .dv__step {
+  display: none;
+}
+.dv :is(.dv__close, .dv__step):focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  /* Under the picture, where the thumb is */
+  .dv .dv__step {
+    top: auto;
+    bottom: max(70px, calc(env(safe-area-inset-bottom) + 50px));
+    translate: none;
+  }
+  .dv__slide {
+    padding-bottom: 136px;
+  }
+}

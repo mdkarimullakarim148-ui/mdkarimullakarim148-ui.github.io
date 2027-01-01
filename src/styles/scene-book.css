@@ -615,9 +615,9 @@
 .bk-call {
   position: absolute;
   top: 50%;
-  left: 59vw;
+  left: 53vw;
   z-index: 3;
-  width: 21vw;
+  width: 20vw; /* ends before the telephone, with room for it to swing */
   translate: 0 -50%;
   color: #f4efe3;
   pointer-events: none;
@@ -718,4 +718,13 @@
   translate: none;
   text-align: center;
   pointer-events: auto;
+}
+
+/* A squarer screen, like a tablet on its side: the book is wider there, so the number moves over */
+@media (min-width: 769px) and (max-aspect-ratio: 3/2) {
+  .bk-call {
+    left: 57vw;
+    scale: 0.92;
+    transform-origin: left center;
+  }
 }
