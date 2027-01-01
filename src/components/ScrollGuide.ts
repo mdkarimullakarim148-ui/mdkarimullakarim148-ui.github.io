@@ -40,5 +40,5 @@ export function initScrollGuide(nav: HTMLElement): void {
   window.setTimeout(() => {
     ready = true;
     update();
-  }, 1400);
+  }, scrollY > innerHeight * 0.15 ? 1400 : 4000); // after the opening has played
 }

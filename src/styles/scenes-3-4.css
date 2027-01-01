@@ -1,32 +1,18 @@
-/* "i create …": one slide, three words, nine films */
+/* "i create …": three kinds of reels on one slide, each title above its phone */
 .scene-3 {
-  --ph: min(66lvh, 60vw);
+  --ph: min(62lvh, 52vw);
   background: var(--c-white);
 }
 
-.s3-navy {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: radial-gradient(90% 80% at 50% 40%, #0b3796 0%, #052a75 45%, var(--c-navy) 100%);
-}
-
-.s3-floor {
-  position: absolute;
-  inset: 78% 0 0;
-  background: linear-gradient(180deg, #0a3489 0%, #041f58 100%);
-  mask-image: linear-gradient(transparent, #000 14%);
-}
-
-/* Headline: "i create" stays, the words under it change */
 .s3-head {
   position: absolute;
-  top: 6%;
+  top: 7%;
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1.6lvh;
   margin: 0;
   color: var(--c-royal);
   font-weight: 400;
@@ -35,80 +21,49 @@
 }
 
 .s3-create {
-  font: 600 min(3.1lvh, 5.4vw) / 1 var(--f-sans);
-  letter-spacing: -0.05em;
+  font: 600 min(3.6lvh, 5.4vw) / 1 var(--f-sans);
+  letter-spacing: -0.045em;
 }
 
 .s3-words {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: min(16lvh, 30vw);
+  display: grid;
+  grid-template-columns: repeat(3, var(--col)); /* as far apart as the phones, set in scene3to4.ts */
+  justify-content: center;
 }
 
 .s3-w {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.6lvh;
   white-space: nowrap;
 }
 
 .s3-big {
-  margin: 0.02em 0 0.04em;
-  font: 400 min(10lvh, 18vw) / 1.08 var(--f-anton);
-  letter-spacing: -0.005em;
+  font: 400 min(8lvh, 5.6vw) / 1.1 var(--f-anton);
 }
 
-.s3-small {
-  font: 600 min(3.1lvh, 5.4vw) / 1 var(--f-sans);
+.s3-serif {
+  color: #0b0b0b;
+  font: 400 min(8.6lvh, 6vw) / 1 var(--f-serif);
+  letter-spacing: -0.04em;
+}
+
+.s3-mont {
+  font: 800 min(5.8lvh, 4.05vw) / 1 var(--f-mont);
   letter-spacing: -0.05em;
 }
 
-/* story / telling */
-.s3-story {
-  color: var(--c-white);
-  font: 400 min(13.5lvh, 26vw) / 0.86 var(--f-serif);
-  letter-spacing: -0.045em;
-}
-
-.s3-telling {
-  margin: -0.2em 0 0 2.4em;
-  color: #000;
-  font: 800 min(4.6lvh, 8.6vw) / 1 var(--f-mont);
-  letter-spacing: -0.07em;
-}
-
-/* Short – FORM / content */
-.s3-line {
-  color: #0b0b0b;
-}
-
-.s3-short {
-  font: 400 min(8.4lvh, 15vw) / 0.95 var(--f-serif);
-  letter-spacing: -0.045em;
-}
-
-.s3-form {
-  color: var(--c-royal);
-  font: 800 min(6.8lvh, 12.2vw) / 0.95 var(--f-mont);
-  letter-spacing: -0.045em;
-}
-
-.s3-content {
-  margin: -0.12em 0 0 -1.6em;
-  color: #0b0b0b;
-  font: italic 400 min(8lvh, 14.4vw) / 0.9 var(--f-serif);
-  letter-spacing: -0.045em;
+.s3-small {
+  font: 600 min(3.1lvh, 5.4vw) / 1.1 var(--f-sans);
+  letter-spacing: -0.035em;
 }
 
 /* Phones */
 .s3-rig {
   position: absolute;
-  top: 60%;
+  top: 61%;
   left: 50%;
   width: 0;
   height: 0;
@@ -125,7 +80,7 @@
   transform-style: preserve-3d;
 }
 
-.s3-slot--1 {
+.s3-slot--2 {
   z-index: 1;
 }
 
@@ -151,10 +106,35 @@
 
 @media (max-aspect-ratio: 1/1) {
   .scene-3 {
-    --ph: min(62lvh, 135vw);
+    --ph: min(45lvh, 67vw);
   }
   .s3-head {
-    top: 9%;
+    top: 10%;
+    gap: 1lvh;
+  }
+  .s3-words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4lvh;
+  }
+  /* One line each: the title and what it is */
+  .s3-w {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  .s3-big {
+    font-size: min(7lvh, 14.2vw);
+  }
+  .s3-serif {
+    font-size: min(8lvh, 16.2vw);
+  }
+  .s3-mont {
+    font-size: min(5.4lvh, 10.9vw);
+  }
+  .s3-rig {
+    top: 62%;
   }
   .s3-end {
     --ph: min(78lvh, 172vw);
@@ -166,14 +146,10 @@
 .scene-3.is-static {
   padding: 12vh 5vw;
 }
-.is-static .s3-navy,
-.is-static .s3-w--story,
-.is-static .s3-w--short {
-  display: none;
+.scene-3.is-static {
+  --col: 30vw;
 }
 .is-static .s3-head,
-.is-static .s3-words,
-.is-static .s3-w,
 .is-static .s3-rig,
 .is-static .s3-slot,
 .is-static .s3-slot > .phone-wrap {
@@ -196,6 +172,16 @@
 }
 
 @media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .scene-3 {
+    --ph: min(57lvh, 52vw);
+  }
+  /* Clear of the menu */
+  .s3-head {
+    top: 11.5%;
+  }
+  .s3-rig {
+    top: 65%;
+  }
   .s3-create,
   .s3-small {
     font-size: 12px;

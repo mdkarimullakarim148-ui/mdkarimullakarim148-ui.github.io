@@ -125,7 +125,8 @@ export function initPaperPlane(): void {
     keys.push({ t: timeOf(id, p), x, y, k: 1, r: 60, b: 0, p: 36, h: 1, u: 0, c: 0, stop: false, ...o });
   const A = ABOUT_HOLD;
   // It never flies over words or faces: it rests in empty corners and changes sides above the screen
-  K('scene-0', 0, narrow ? 78 : 86, narrow ? 76 : 68, { r: 30, stop: true, p: 22 });
+  K('scene-0', 0, 114, 62, { r: 30, stop: true, p: 22 }); // outside: the opening belongs to the film
+  K('scene-0', 0.45, 114, 62, { r: 30, stop: true, p: 22 });
   K('scene-1', 0.12, 90, 50, { r: 10, b: -20 });
   K('scene-1', 0.38, 82, 26, { r: 22, b: -12, k: 0.9 });
   K('scene-1', 0.6, 84, 22, { r: 14, k: 0.9, stop: true });
@@ -147,13 +148,13 @@ export function initPaperPlane(): void {
   const left = { x: 11, y: 30, r: 34 - 360, b: 24, p: 42 };
   const away = { ...right, x: 114, y: -20 }; // no empty corner on a phone: it waits outside
   const tour: [string, number[], typeof right][] = [
-    ['scene-3', [0.3, 0.8], { ...right, x: 92, y: 13 }], // above the phones
+    ['scene-3', [0.3, 0.7], away], // the three titles need the room
     ['scene-6', [0.25, 0.9], narrow ? away : right],
     ['scene-wide', [0.12, 0.92], away], // the film fills the screen
     ['scene-7', [0.2, 0.85], { ...left, x: 9, y: 78 }], // under the headline
     ['scene-fomo', [0.2, 0.82], narrow ? away : { ...right, x: 94, y: 31 }], // between the headline and the ice pops
     ['scene-gz', [0.2, 0.85], { ...right, x: narrow ? 88 : 93, y: narrow ? 26 : 12 }], // above the noticeboard
-    ['scene-8', [0.2, 0.58], { ...left, x: 9, y: 74 }], // under the words; gone before the wall of films
+    ['scene-8', [0.23, 0.53], { ...left, x: 9, y: narrow ? 81 : 74 }], // under the words; gone before the wall of films
     ['scene-9', [0.2, 0.85], { ...left, x: narrow ? 10 : 8, y: narrow ? 80 : 78 }], // under the side cards
   ];
   // In and out by the corner on its own side; it only changes sides above the screen. Neighbouring

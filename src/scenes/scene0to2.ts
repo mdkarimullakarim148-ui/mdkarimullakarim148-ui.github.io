@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { createWordReveal } from '../lib/wordReveal';
 import { renderCloudText } from '../lib/cloudText';
 import { initToolOrbit } from '../components/ToolOrbit';
+import { hookHTML, initHook } from '../components/HookOpening';
 import type { SceneConfig } from '../lib/scroll';
 
 export function renderScenes0To2(container: HTMLElement): void {
@@ -9,17 +10,10 @@ export function renderScenes0To2(container: HTMLElement): void {
     'beforeend',
     `
     <!-- ============================================================
-         SCENE 0: Black Opener (100vh)
+         SCENE 0: The hook, see components/HookOpening.ts
          ============================================================ -->
     <section class="scene scene-0" id="scene-0" aria-label="Introduction">
-      <div class="scene-0__black"></div>
-      <div class="scene-0__center">
-        <div class="scene-0__title s0-id">
-          <h1 class="s0-name">Mohammed Karimulla</h1>
-          <p class="s0-role">Video editor, designer &amp; digital marketer</p>
-          <button type="button" class="s0-cta" data-open-work>See work</button>
-        </div>
-      </div>
+      ${hookHTML()}
     </section>
 
     <!-- ============================================================
@@ -116,15 +110,7 @@ export function initScenes0To2(): SceneConfig[] {
   const scene1 = document.querySelector<HTMLElement>('#scene-1')!;
   const scene2 = document.querySelector<HTMLElement>('#scene-2')!;
 
-  const s0Title = scene0.querySelector<HTMLElement>('.scene-0__title')!;
-  const s0Black = scene0.querySelector<HTMLElement>('.scene-0__black')!;
-
-  // The name builds in on load, then the role and the button
-  const s0Reveal = createWordReveal(scene0.querySelector<HTMLElement>('.s0-name')!, { duration: 0.75 });
-  if (!prefersReduced) {
-    s0Reveal.playNow(0.15);
-    gsap.from(scene0.querySelectorAll('.s0-role, .s0-cta'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.75, ease: 'power3.out' });
-  }
+  const { cardClip, back } = initHook(scene0, prefersReduced);
 
   scene1.querySelectorAll<HTMLElement>('.cloud-line').forEach(renderCloudText);
 
@@ -159,11 +145,16 @@ export function initScenes0To2(): SceneConfig[] {
   // =========================================================================
   const tl0 = gsap.timeline();
 
-  // Hold, then the words grow past the camera while the black opens onto scene 1 behind it
+  // The first scroll does to my reel what people do to most: it shrinks back into the feed and is
+  // swiped away, while the sky opens behind it
+  const s0Frame = scene0.querySelector<HTMLElement>('.s0-frame')!;
   tl0
-    .to(s0Title, { scale: 3, filter: 'blur(20px)', duration: 0.6, ease: 'power2.in' }, 0.25)
-    .to(s0Title, { opacity: 0, duration: 0.3, ease: 'none' }, 0.55)
-    .to(s0Black, { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 0.4);
+    .to(scene0.querySelector('.s0-id'), { opacity: 0, y: '-8lvh', duration: 0.2, ease: 'power1.in' }, 0.06)
+    .fromTo(s0Frame, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: cardClip, duration: 0.4, ease: 'power2.inOut' }, 0.1)
+    .to(scene0.querySelector('.s0-zoom'), { ...back, duration: 0.4, ease: 'power2.inOut' }, 0.1)
+    .to(scene0.querySelector('.s0-shade'), { '--shade': 0, duration: 0.3 }, 0.12)
+    .to(scene0.querySelector('.s0-black'), { opacity: 0, duration: 0.16, ease: 'power1.inOut' }, 0.4)
+    .to(s0Frame, { y: '-105lvh', rotation: -5, duration: 0.42, ease: 'power2.in' }, 0.54);
 
   // =========================================================================
   // SCENE 1 TIMELINE (300vh)
@@ -392,9 +383,9 @@ export function initScenes0To2(): SceneConfig[] {
   const heroHold = 0.58 * (inShare / 0.6);
 
   return [
-    { id: 'scene-0', el: scene0, length: 1, timeline: tl0, hold: 0 },
+    { id: 'scene-0', el: scene0, length: 1.4, timeline: tl0, hold: 0 },
     // Starts early, so it is already alive behind the fading black
-    { id: 'scene-1', el: scene1, length: 3, timeline: tl1, hold: 0.6, overlap: 0.6, navDark: (p) => p > 0.86 },
+    { id: 'scene-1', el: scene1, length: 3, timeline: tl1, hold: 0.6, overlap: 0.84, navDark: (p) => p > 0.86 },
     { id: 'scene-2', el: scene2, length: ABOUT_LENGTH, timeline: s2, hold: [heroHold, ABOUT_HOLD], navDark: (p) => p < 0.07 * inShare || p > 1 - 0.12 * outShare },
   ];
 }

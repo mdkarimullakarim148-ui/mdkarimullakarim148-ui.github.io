@@ -7,14 +7,13 @@ import { isLight, isTall } from '../lib/layout';
 
 /**
  * Scene 8: Ralla, a water purifier brand. Water rises over the last scene, then one film is made in
- * front of the visitor: brand, script, shoot, edit. It ends on every film made for the brand.
+ * front of the visitor: brand, script, film. It ends on every film made for the brand.
  * `shot` and `edit` are the same seconds of the same take, before and after the edit.
  */
 const STEPS = [
   { key: 'brand', tab: 'Branding', title: 'First, the brand.', text: 'How the page looks, every cover and every post.' },
   { key: 'script', tab: 'Scripts', title: 'Then the words.', text: 'I write the hook, the points and the last line.' },
-  { key: 'shoot', tab: 'Shooting', title: 'Then the shoot.', text: 'I plan the frame and film it.' },
-  { key: 'edit', tab: 'Editing', title: 'Then the edit.', text: 'The same shot, with colour, titles and rhythm.' },
+  { key: 'film', tab: 'Shoot and edit', title: 'Then the film.', text: 'I film it, then add colour, titles and rhythm.' },
 ];
 
 /** The cards in the brand hand and the posts they come from; img_index opens that slide of a carousel.
@@ -129,6 +128,9 @@ export function renderScene8(container: HTMLElement): void {
   );
 }
 
+/** The scene is authored from 0 to END, then fitted to the stage's 0 to 1 */
+const END = 0.86;
+
 export function initScene8(): SceneConfig[] {
   const scene = document.querySelector<HTMLElement>('#scene-8')!;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -149,23 +151,23 @@ export function initScene8(): SceneConfig[] {
     .fromTo('.s8-crest', { xPercent: 0 }, { xPercent: -45, duration: 0.14, ease: 'none' }, 0)
     .fromTo('.s8-rays', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.08);
   $$('.s8-drops i').forEach((d, i) => {
-    tl.fromTo(d, { y: '112lvh' }, { y: `${-20 - (i % 5) * 60}lvh`, duration: 0.5 + (i % 4) * 0.13, ease: 'none' }, 0.02 + (i % 7) * 0.012);
+    tl.fromTo(d, { y: '112lvh' }, { y: `${-20 - (i % 5) * 60}lvh`, duration: 0.4 + (i % 4) * 0.12, ease: 'none' }, 0.02 + (i % 7) * 0.012);
   });
   tl.fromTo('.s8-logo', { y: '34lvh', opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.07, ease: 'power3.out' }, 0.07);
   createWordReveal($('.s8-claim'), { duration: 0.04, stagger: 0.006 }).enter(tl, 0.105);
   tl.to('.s8-claim', { opacity: 0, y: -30, duration: 0.025, ease: 'power1.in' }, 0.195)
     .to('.s8-logo', { y: mobile ? '-38.5lvh' : '-41.5lvh', scale: mobile ? 0.34 : 0.2, duration: 0.06, ease: 'power3.inOut' }, 0.195);
 
-  // --- Four steps ---
-  const at = [0.225, 0.345, 0.475, 0.585];
-  const until = [0.345, 0.475, 0.585, 0.74];
+  // --- Three steps ---
+  const at = [0.225, 0.335, 0.46];
+  const until = [0.335, 0.46, 0.65];
   const copies = $$('.s8-copy');
   copies.forEach((copy, i) => {
     show(copy, at[i], until[i] + 0.02);
     const title = createWordReveal(copy.querySelector('h2')!, { byChars: true, duration: 0.035, stagger: 0.0022 });
     const text = createWordReveal(copy.querySelector('p')!, { duration: 0.03, stagger: 0.003 });
     title.enter(tl, at[i] + 0.008);
-    text.enter(tl, at[i] + 0.03);
+    text.enter(tl, at[i] + 0.014);
     tl.to(copy, { opacity: 0, y: '-12lvh', duration: 0.022, ease: 'power2.in' }, until[i] - 0.016);
   });
 
@@ -176,7 +178,7 @@ export function initScene8(): SceneConfig[] {
   gsap.set(lens, lensAt(0));
   tl.fromTo('.s8-dock', { y: '26lvh' }, { y: 0, duration: 0.04, ease: 'power3.out' }, 0.215);
   at.forEach((t, i) => i && tl.to(lens, { ...lensAt(i), duration: 0.03, ease: 'power3.inOut' }, t - 0.015));
-  tl.to('.s8-dock', { y: '26lvh', duration: 0.03, ease: 'power2.in' }, 0.735);
+  tl.to('.s8-dock', { y: '26lvh', duration: 0.03, ease: 'power2.in' }, 0.645);
 
   // 1. Brand: the posts open like a hand of cards
   show('.s8-fan', at[0], until[0] + 0.02);
@@ -196,19 +198,18 @@ export function initScene8(): SceneConfig[] {
 
   // 2. Script: the hook types itself as you scroll
   show('.s8-script', at[1] - 0.005, until[1] + 0.02);
-  const hook = createWordReveal($('.s8-hook'), { byChars: true, duration: 0.004, stagger: 0.00095, fromY: '0%', blurPx: 0, ease: 'none' });
+  const hook = createWordReveal($('.s8-hook'), { byChars: true, duration: 0.004, stagger: 0.0007, fromY: '0%', blurPx: 0, ease: 'none' });
   tl.fromTo('.s8-script', { y: '100lvh', rotation: 5 }, { y: 0, rotation: -2, duration: 0.045, ease: 'power3.out' }, at[1] - 0.005);
   hook.enter(tl, at[1] + 0.025);
-  tl.fromTo('.s8-script li', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.015, stagger: 0.009, ease: 'power2.out' }, at[1] + 0.084)
+  tl.fromTo('.s8-script li', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.015, stagger: 0.009, ease: 'power2.out' }, at[1] + 0.07)
     .to('.s8-script', { y: '-105lvh', rotation: -8, duration: 0.03, ease: 'power2.in' }, until[1] - 0.018);
 
-  // 3. Shoot: the same words, now on camera
-  show('.s8-frame', at[2] - 0.005, until[3] + 0.02);
+  // 3. Film: the same words on camera, then the scroll wipes the edit over the raw shot
+  show('.s8-frame', at[2] - 0.005, until[2] + 0.02);
   tl.fromTo('.s8-frame', { y: '100lvh', scale: 0.9 }, { y: 0, scale: 1, duration: 0.045, ease: 'power3.out' }, at[2] - 0.005)
-    .fromTo('.s8-finder', { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.03, ease: 'power3.out' }, at[2] + 0.035)
-    .to('.s8-finder', { opacity: 0, scale: 1.1, duration: 0.02 }, at[3] - 0.005);
+    .fromTo('.s8-finder', { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.03, ease: 'power3.out' }, at[2] + 0.025)
+    .to('.s8-finder', { opacity: 0, scale: 1.1, duration: 0.02 }, at[2] + 0.065);
 
-  // 4. Edit: the scroll wipes the edit over the raw shot
   const wipe = { p: 100 };
   const edit = $('.s8-edit');
   const knob = $('.s8-knob');
@@ -218,33 +219,33 @@ export function initScene8(): SceneConfig[] {
     knob.style.transform = `translate3d(${((frame.offsetWidth * wipe.p) / 100).toFixed(1)}px,0,0)`;
   };
   paint();
-  show('.s8-knob', at[3] + 0.004, 0.722);
-  tl.to(wipe, { p: 62, duration: 0.05, ease: 'power2.inOut', onUpdate: paint }, at[3] + 0.005)
-    .to(wipe, { p: 0, duration: 0.07, ease: 'sine.inOut', onUpdate: paint }, at[3] + 0.065);
+  show('.s8-knob', at[2] + 0.064, 0.632);
+  tl.to(wipe, { p: 0, duration: 0.085, ease: 'sine.inOut', onUpdate: paint }, at[2] + 0.065);
 
-  // 5. The finished film shrinks into the wall of every film
-  tl.set('.s8-wall', { visibility: 'visible' }, 0.73); // stays up to the end; the stage hides the scene after
-  tl.to('.s8-frame', { scale: 0.42, y: mobile ? '12lvh' : '8lvh', opacity: 0, duration: 0.045, ease: 'power2.in' }, 0.725)
-    .to('.s8-logo', { opacity: 0, duration: 0.02 }, 0.72);
+  // 4. The finished film shrinks into the wall of every film
+  tl.set('.s8-wall', { visibility: 'visible' }, 0.64); // stays up to the end; the stage hides the scene after
+  tl.to('.s8-frame', { scale: 0.42, y: mobile ? '12lvh' : '8lvh', opacity: 0, duration: 0.045, ease: 'power2.in' }, 0.635)
+    .to('.s8-logo', { opacity: 0, duration: 0.02 }, 0.63);
   $$('.s8-count > span').forEach((s, i) =>
-    createWordReveal(s, { byChars: true, duration: 0.04, stagger: 0.003 }).enter(tl, 0.765 + i * 0.03)
+    createWordReveal(s, { byChars: true, duration: 0.04, stagger: 0.003 }).enter(tl, 0.675 + i * 0.02)
   );
   $$('.s8-row').forEach((row, r) => {
     const travel = Math.max(0, row.scrollWidth - innerWidth) + innerWidth * 0.08;
     const left = r % 2 === 0;
-    tl.fromTo(row, { x: left ? innerWidth * 0.5 : -travel - innerWidth * 0.3 }, { x: left ? 0 : -travel, duration: 0.09, ease: 'power3.out' }, 0.735 + r * 0.01)
-      .to(row, { x: left ? -travel : 0, duration: 0.165 - r * 0.01, ease: 'sine.inOut' }, 0.825 + r * 0.01);
+    tl.fromTo(row, { x: left ? innerWidth * 0.5 : -travel - innerWidth * 0.3 }, { x: left ? 0 : -travel, duration: 0.09, ease: 'power3.out' }, 0.645 + r * 0.01)
+      .to(row, { x: left ? -travel : 0, duration: 0.125 - r * 0.01, ease: 'sine.inOut' }, 0.735 + r * 0.01);
   });
 
+  tl.set({}, {}, END);
   return [
     {
       id: 'scene-8',
       el: scene,
-      length: 8.4,
+      length: 6,
       overlap: 0.75,
-      timeline: tl,
-      hold: [0.17, 0.29, 0.44, 0.55, 0.665, 0.715, 0.87],
-      navDark: (p) => p < 0.092,
+      timeline: gsap.timeline().add(tl.duration(1), 0),
+      hold: [0.17, 0.3, 0.437, 0.618, 0.775].map((h) => h / END),
+      navDark: (p) => p < 0.092 / END,
     },
   ];
 }

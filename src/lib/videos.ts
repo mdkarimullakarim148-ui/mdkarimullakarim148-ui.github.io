@@ -110,7 +110,7 @@ export function initVideos(): void {
     // After the visitor starts scrolling, fetch the first phones before they arrive
     if (!warmed && scrollY > innerHeight) {
       warmed = true;
-      videos.slice(0, 3).forEach(load);
+      videos.slice(1, 4).forEach(load);
     }
   };
   window.setInterval(update, 250);
