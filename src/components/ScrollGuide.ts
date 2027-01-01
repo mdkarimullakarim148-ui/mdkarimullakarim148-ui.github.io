@@ -1,4 +1,4 @@
-import { getLenis, scrollNext, scrollProgress } from '../lib/scroll';
+import { scrollNext, scrollProgress } from '../lib/scroll';
 
 /**
  * Scroll guidance, there the whole way through: a large hint on the opening slide, then a smaller
@@ -32,7 +32,7 @@ export function initScrollGuide(nav: HTMLElement): void {
     set(intro, top);
     set(next, !top && scrollProgress() < 0.975);
   };
-  getLenis().on('scroll', update);
+  window.addEventListener('scroll', update, { passive: true });
   [intro, next].forEach((b) => {
     set(b, false);
     b.addEventListener('click', scrollNext);

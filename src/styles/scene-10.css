@@ -58,7 +58,7 @@
   overflow: hidden;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
   color: #fff;
-  font: 600 clamp(10px, 0.78vw, 13px) / 1.25 var(--f-sans);
+  font: 600 clamp(11px, 0.82vw, 20px) / 1.25 var(--f-sans);
   letter-spacing: -0.01em;
   text-align: left;
   -webkit-box-orient: vertical;

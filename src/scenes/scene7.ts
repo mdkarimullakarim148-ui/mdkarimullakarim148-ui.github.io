@@ -86,17 +86,17 @@ export function initScene7(): SceneConfig[] {
   // 2. The edit comes apart
   // The spread follows the screen, so the layers never slide over the headline on a small one
   const vh = scene.offsetHeight;
-  const gap = mobile ? 100 * Math.min(1.15, vh / 840) : 190 * Math.min(1, vh / 800, scene.offsetWidth / 1400);
+  const gap = mobile ? 92 * Math.min(1.15, vh / 840) : 190 * Math.min(vh / 800, scene.offsetWidth / 1400);
   const turn = mobile
-    ? { rotateX: 52, rotateZ: -34, rotateY: 0, scale: 0.53, x: '3vw', y: '4lvh' }
-    : { rotateY: -44, rotateX: 12, rotateZ: 0, scale: 0.62, x: '11vw', y: '3lvh' };
+    ? { rotateX: 52, rotateZ: -20, rotateY: 0, scale: 0.46, x: '0vw', y: '4lvh' }
+    : { rotateY: -44, rotateX: 12, rotateZ: 0, scale: 0.61, x: '11vw', y: '4.5lvh' };
   tl.to(stack, { ...turn, duration: 0.17, ease: 'power3.inOut' }, 0.26);
   layers.forEach((layer, i) => {
     tl.to(layer, { z: (i - 1.5) * gap * 2, duration: 0.17, ease: 'power3.inOut' }, 0.26);
     if (i) tl.to(layer, { opacity: 1, duration: 0.05 }, 0.28 + i * 0.035);
     tl.to(layer.querySelector('.s7-label'), { opacity: 1, duration: 0.03 }, 0.36 + i * 0.03);
   });
-  tl.to(stack, { ...(mobile ? { rotateZ: -24 } : { rotateY: -30 }), duration: 0.2, ease: 'sine.inOut' }, 0.43);
+  tl.to(stack, { ...(mobile ? { rotateZ: -13 } : { rotateY: -30 }), duration: 0.2, ease: 'sine.inOut' }, 0.43);
   line('s7-line--open', 0.36, 0.6);
 
   // 3. And closes into the finished film

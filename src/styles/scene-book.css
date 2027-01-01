@@ -320,7 +320,10 @@
   padding-bottom: 1.5cqw;
   border-bottom: 1px solid rgba(244, 239, 227, 0.24);
   color: rgba(244, 239, 227, 0.75);
-  font: 500 1.95cqw / 1 var(--f-sans);
+  font: 500 2.6cqw / 1 var(--f-sans);
+}
+.bk-top__role {
+  display: none;
 }
 .bk-mid {
   display: flex;
@@ -335,8 +338,8 @@
   letter-spacing: -0.035em;
 }
 .bk-ask {
-  margin: 4cqw 0 1.7cqw;
-  font: 500 2.7cqw / 1 var(--f-sans);
+  margin: 3.4cqw 0 1.7cqw;
+  font: 500 3.1cqw / 1 var(--f-sans);
 }
 /* What the visitor needs: each choice opens WhatsApp with the message written */
 .bk-needs {
@@ -350,13 +353,13 @@
 .bk-needs a {
   display: grid;
   place-items: center;
-  height: 6.8cqw;
-  padding: 0 2.9cqw;
+  height: 7.1cqw;
+  padding: 0 2.7cqw;
   border-radius: 99px;
   background: rgba(244, 239, 227, 0.1);
   box-shadow: inset 0 0 0 1px rgba(244, 239, 227, 0.5);
   color: #f4efe3;
-  font: 500 2.7cqw / 1 var(--f-sans);
+  font: 500 3.1cqw / 1 var(--f-sans);
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -423,10 +426,10 @@
 }
 .bk-index span {
   color: rgba(244, 239, 227, 0.6);
-  font: 500 2.4cqw / 1 var(--f-sans);
+  font: 500 2.8cqw / 1 var(--f-sans);
 }
 .bk-index b {
-  font: 600 2.6cqw / 1.2 var(--f-sans);
+  font: 600 2.9cqw / 1.2 var(--f-sans);
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition: color 0.3s;
@@ -446,10 +449,7 @@
     padding: 5cqw 5.5cqw 4.5cqw 11cqw;
   }
   .bk-top {
-    font-size: 2.8cqw;
-  }
-  .bk-top__role {
-    display: none;
+    font-size: 3.7cqw;
   }
   .bk-spine span {
     font-size: 2.3cqw;
@@ -460,8 +460,8 @@
     white-space: nowrap;
   }
   .bk-ask {
-    margin: 2.6cqw 0 1.6cqw;
-    font-size: 4.2cqw;
+    margin: 2.2cqw 0 1.6cqw;
+    font-size: 4.4cqw;
   }
   .bk-needs {
     gap: 1.4cqw;
@@ -469,8 +469,8 @@
   }
   .bk-needs a {
     height: 10.8cqw;
-    padding: 0 1.3cqw;
-    font-size: 4.2cqw;
+    padding: 0 1cqw;
+    font-size: 4.4cqw;
   }
   .bk-wa {
     justify-content: center;
@@ -627,7 +627,7 @@
 }
 .bk-call__head {
   margin: 0 0 3.2vh;
-  font: 400 clamp(30px, 3.1vw, 58px) / 0.95 var(--f-serif);
+  font: 400 clamp(30px, min(3.1vw, 5.6lvh), 90px) / 0.95 var(--f-serif);
   letter-spacing: -0.02em;
 }
 .bk-call__num {
@@ -636,7 +636,7 @@
   display: inline-flex;
   padding-bottom: 1.2vh;
   color: var(--c-yellow);
-  font: 600 clamp(20px, 1.9vw, 34px) / 1 var(--f-sans);
+  font: 600 clamp(20px, min(1.9vw, 3.4lvh), 56px) / 1 var(--f-sans);
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;

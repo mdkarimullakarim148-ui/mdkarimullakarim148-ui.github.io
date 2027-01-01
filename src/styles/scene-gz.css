@@ -173,6 +173,9 @@ button.gz-poster {
   white-space: nowrap;
   text-decoration: none;
 }
+.gz-role {
+  gap: 0.3em; /* the space before the bold words */
+}
 .gz-insta {
   font-weight: 600;
 }

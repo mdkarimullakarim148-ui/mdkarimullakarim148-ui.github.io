@@ -22,7 +22,7 @@
 .s7-view {
   position: absolute;
   inset: 0;
-  perspective: 1900px;
+  perspective: max(1900px, min(237lvh, 136vw)); /* in step with the spread in scene7.ts */
 }
 .scene-7 {
   --h: 80lvh; /* leaves room under the film for its button */
@@ -60,7 +60,7 @@
   border-radius: 999px;
   background: #fff;
   color: #06122e;
-  font: 600 clamp(22px, 2vw, 32px) / 1.2 var(--f-sans);
+  font: 600 clamp(28px, min(2vw, 3.5lvh), 60px) / 1.2 var(--f-sans);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -114,6 +114,9 @@
 @media (max-aspect-ratio: 1/1) {
   .scene-7 {
     --h: min(66lvh, 150vw);
+  }
+  .s7-view {
+    perspective: 1900px;
   }
   .s7-stack {
     top: 22.5lvh;

@@ -189,9 +189,11 @@ export function initPaperPlane(): void {
   K('scene-book', bookAt(0.8), narrow ? 72 : 85, narrow ? 82 : 80, { r: -125, b: 0, p: 34, h: 0, k: 0.8, stop: true });
   K('scene-book', callAt(0.06), narrow ? 72 : 85, narrow ? 82 : 80, { r: -125, b: 0, p: 34, h: 0, k: 0.8, stop: true });
   // Out of the telephone's way: a short hop to the front of the book
-  K('scene-book', callAt(0.26), narrow ? 60 : 68, narrow ? 66 : 64, { r: -170, b: 24, k: 0.8 });
-  K('scene-book', callAt(0.42), narrow ? 80 : 50, narrow ? 93 : 88, { r: -115, b: 0, p: 34, h: 0, k: 0.7, stop: true });
-  K('scene-book', callAt(1), narrow ? 80 : 50, narrow ? 93 : 88, { r: -115, b: 0, p: 34, h: 0, k: 0.7, stop: true });
+  // Clear of the contact links: between the number and the book on a tablet, under the book on a phone
+  const tablet = innerWidth >= 600;
+  K('scene-book', callAt(0.26), narrow ? (tablet ? 60 : 92) : 68, narrow ? (tablet ? 42 : 66) : 64, { r: -170, b: 24, k: 0.8 });
+  K('scene-book', callAt(0.42), narrow ? (tablet ? 24 : 86) : 50, narrow ? (tablet ? 39 : 96) : 88, { r: -115, b: 0, p: 34, h: 0, k: 0.7, stop: true });
+  K('scene-book', callAt(1), narrow ? (tablet ? 24 : 86) : 50, narrow ? (tablet ? 39 : 96) : 88, { r: -115, b: 0, p: 34, h: 0, k: 0.7, stop: true });
   keys.sort((a, b) => a.t - b.t);
 
   // Smooth curve through the keys (time-based Hermite), with real stops where a scene holds

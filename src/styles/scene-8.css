@@ -54,7 +54,7 @@
   width: 100%;
   margin: 0;
   text-align: center;
-  font: 400 clamp(28px, 4vw, 66px) / 1.1 var(--f-serif);
+  font: 400 clamp(28px, min(4vw, 7.4lvh), 110px) / 1.1 var(--f-serif);
   letter-spacing: -0.02em;
 }
 .s8-copy {
@@ -136,9 +136,10 @@
 }
 .s8-script {
   top: 14%;
-  width: min(40vw, 620px);
+  --sw: min(40vw, max(620px, 60lvh));
+  width: var(--sw);
   height: auto;
-  margin-left: calc(min(40vw, 620px) / -2);
+  margin-left: calc(var(--sw) / -2);
   padding: 2.6vw 2.8vw 2.8vw;
   border-radius: 34px;
 }

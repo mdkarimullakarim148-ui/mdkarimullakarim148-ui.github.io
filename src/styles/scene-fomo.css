@@ -114,6 +114,9 @@
   white-space: nowrap;
   text-decoration: none;
 }
+.sf-role {
+  gap: 0.3em; /* the space before the bold words */
+}
 .sf-insta {
   font-weight: 600;
 }

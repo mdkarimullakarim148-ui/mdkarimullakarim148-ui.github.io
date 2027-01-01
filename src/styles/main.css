@@ -103,7 +103,7 @@ a {
   border: none;
   cursor: pointer;
   font-family: var(--f-sans);
-  font-size: 14px;
+  font-size: var(--ui);
   font-weight: 600;
   letter-spacing: -0.01em;
   opacity: 0.92;
@@ -114,7 +114,7 @@ a {
 .site-nav__links {
   /* liquid glass pills, see glass.css */
   margin: -8px -14px;
-  padding: 9px 16px;
+  padding: 0.64em 1.14em;
   border-radius: 999px;
   opacity: 1;
 }
@@ -131,7 +131,7 @@ a {
 
 .site-nav__links {
   display: flex;
-  gap: 24px;
+  gap: calc(var(--ui) * 1.6);
   align-items: center;
 }
 
@@ -478,17 +478,41 @@ a {
 }
 
 /* Very large screens: the fixed-size labels grow with everything else */
-@media (min-width: 2000px) {
-  body :is(.site-nav__brand, .site-nav__link, .sf-role, .sf-insta, .gz-role, .gz-insta, .s7-watch, .s8-dock) {
-    font-size: 0.82vw;
+/* Small text grows with the screen: the same share of a tablet or a large display as of a laptop */
+:root {
+  --ui: clamp(15px, min(0.95vw, 1.7lvh), 40px);
+}
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --ui: clamp(14px, 2.55vw, 22px);
   }
-  body :is(.sf-role, .sf-insta, .gz-role, .gz-insta) {
-    height: 2.6vw;
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  :root {
+    --ui: 14px;
   }
-  body :is(.s0-role, .sf-line, .gz-line, .scene-2__subtitle, .s8-script ol, .s8-copy p) {
-    font-size: 1.25vw;
+}
+@media (min-width: 600px) and (min-height: 561px) {
+  body :is(.guide--next, .sf-role, .sf-insta, .gz-role, .gz-insta) {
+    height: 3.1em;
+    font-size: var(--ui);
   }
-  body :is(.s0-cta, .guide--intro, .wd-role, .wd-watch, .s6-role) {
-    font-size: 0.95vw;
+  body .guide--next svg {
+    width: 1.35em;
+  }
+  body :is(.s8-dock, .wd-role, .wd-watch, .bk-call__note) {
+    font-size: calc(var(--ui) * 1.06);
+  }
+  body :is(.s0-cta, .s6-role, .s7-watch, .guide--intro) {
+    font-size: calc(var(--ui) * 1.14);
+  }
+  body :is(.s0-role, .sf-line, .gz-line, .scene-2__subtitle) {
+    font-size: calc(var(--ui) * 1.3);
+  }
+  body .s8-script ol {
+    font-size: calc(var(--ui) * 1.36);
+  }
+  body .s8-copy p {
+    font-size: calc(var(--ui) * 1.46);
   }
 }
