@@ -24,8 +24,10 @@
   inset: 0;
   perspective: 1900px;
 }
+.scene-7 {
+  --h: 80lvh; /* leaves room under the film for its button */
+}
 .s7-stack {
-  --h: 84lvh;
   position: absolute;
   top: 8lvh;
   left: 50%;
@@ -74,7 +76,7 @@
 .s7-line > span {
   position: absolute;
   top: 50%;
-  width: calc(50vw - 84lvh * 9 / 32);
+  width: calc(50vw - var(--h) * 9 / 32);
   padding: 0 2.4vw;
   transform: translateY(-50%);
 }
@@ -109,20 +111,22 @@
   letter-spacing: -0.01em;
   cursor: pointer;
 }
-@media (max-width: 768px) {
-  .s7-stack {
+@media (max-aspect-ratio: 1/1) {
+  .scene-7 {
     --h: min(66lvh, 150vw);
+  }
+  .s7-stack {
     top: 22.5lvh;
   }
   .s7-label {
-    font-size: 30px;
+    font-size: clamp(30px, 4.4vw, 46px);
   }
   .s7-line {
-    font-size: min(12vw, 6.4lvh);
+    font-size: min(11.4vw, 6lvh);
   }
   .s7-line > span,
   .s7-line--open > span {
-    top: 9lvh;
+    top: 8.6lvh;
     left: 0;
     right: 0;
     width: 100%;
@@ -132,7 +136,7 @@
   }
   .s7-line > span:last-child,
   .s7-line--open > span:last-child {
-    top: calc(9lvh + 1.04em);
+    top: calc(8.6lvh + 1.04em);
   }
 }
 .scene-7.is-static {
@@ -161,4 +165,25 @@
 .is-static .s7-label,
 .is-static .s7-line--open {
   display: none;
+}
+
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .s7-watch {
+    bottom: 1.6lvh;
+    padding: 0.55em 0;
+    font-size: 14px;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .s7-line--open > span {
+    top: 17%;
+  }
+  .s7-line--open > span:last-child {
+    top: calc(17% + 1.06em);
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
+  .s7-line {
+    font-size: min(5.2vw, 12lvh);
+  }
 }

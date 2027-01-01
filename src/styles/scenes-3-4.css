@@ -149,7 +149,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .scene-3 {
     --ph: min(62lvh, 135vw);
   }
@@ -193,4 +193,11 @@
 }
 .is-static .s3-slot > .phone-wrap {
   width: min(220px, 40vw);
+}
+
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .s3-create,
+  .s3-small {
+    font-size: 12px;
+  }
 }

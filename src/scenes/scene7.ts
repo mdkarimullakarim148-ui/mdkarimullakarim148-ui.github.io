@@ -3,6 +3,7 @@ import { openFullscreenPlayer } from '../components/FullscreenPlayer';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
 import { planTile } from './scene6';
+import { isTall } from '../lib/layout';
 
 /**
  * Scene 7: one edit, opened up. The same six seconds of the CHRO Properties film, layer by layer,
@@ -53,7 +54,7 @@ export function renderScene7(container: HTMLElement): void {
 export function initScene7(): SceneConfig[] {
   const scene = document.querySelector<HTMLElement>('#scene-7')!;
   const $ = (s: string) => scene.querySelector<HTMLElement>(s)!;
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const layers = Array.from(scene.querySelectorAll<HTMLElement>('.s7-layer'));
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     scene.classList.add('is-static');
@@ -83,9 +84,11 @@ export function initScene7(): SceneConfig[] {
   line('s7-line--given', 0.07, 0.25);
 
   // 2. The edit comes apart
-  const gap = mobile ? 100 : 190;
+  // The spread follows the screen, so the layers never slide over the headline on a small one
+  const vh = scene.offsetHeight;
+  const gap = mobile ? 100 * Math.min(1.15, vh / 840) : 190 * Math.min(1, vh / 800, scene.offsetWidth / 1400);
   const turn = mobile
-    ? { rotateX: 52, rotateZ: -34, rotateY: 0, scale: 0.53, x: '3vw', y: '2lvh' }
+    ? { rotateX: 52, rotateZ: -34, rotateY: 0, scale: 0.53, x: '3vw', y: '4lvh' }
     : { rotateY: -44, rotateX: 12, rotateZ: 0, scale: 0.62, x: '11vw', y: '3lvh' };
   tl.to(stack, { ...turn, duration: 0.17, ease: 'power3.inOut' }, 0.26);
   layers.forEach((layer, i) => {

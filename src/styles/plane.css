@@ -236,8 +236,32 @@
   font-size: 19px;
 }
 .is-narrow .pp-about__does li {
-  padding: 10px 16px;
-  font-size: 19px;
+  padding: 10px 15px;
+  font-size: 22px;
+}
+
+/* A lower sheet with larger text, for a phone on its side */
+.is-short .pp-about {
+  gap: 16px;
+  padding: 32px 44px 30px;
+}
+.is-short .pp-about__top {
+  padding-bottom: 10px;
+  font-size: 18px;
+}
+.is-short .pp-about__main {
+  gap: 0 40px;
+}
+.is-short .pp-about__head {
+  font-size: 80px;
+}
+.is-short .pp-about__body {
+  font-size: 20px;
+  line-height: 1.38;
+}
+.is-short .pp-about__does li {
+  padding: 8px 11px;
+  font-size: 17.6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -264,4 +288,56 @@
 .pp-layer.is-3d .pp-wing,
 .pp-layer.is-3d .pp-fin {
   visibility: hidden;
+}
+
+/* On small screens the open letter needs the room: the line under it and the scroll button step aside */
+.scene-2__subtitle {
+  transition: translate 0.45s cubic-bezier(0.5, 0, 0.3, 1);
+}
+@media (max-aspect-ratio: 1/1) {
+  .has-letter .scene-2__subtitle {
+    translate: 0 14svh !important;
+  }
+  .has-letter .guide--next.is-on {
+    translate: 0 calc(12svh - 4px);
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .has-letter .scene-2__subtitle {
+    translate: 0 14svh !important;
+  }
+}
+@media (max-width: 350px) {
+  .is-narrow .pp-about,
+  .is-narrow .pp-about__main {
+    gap: 20px;
+  }
+  .is-narrow .pp-about__does li {
+    padding: 9px 13px;
+    font-size: 23.5px;
+  }
+}
+.site-nav {
+  transition:
+    color 0.35s ease,
+    translate 0.45s cubic-bezier(0.5, 0, 0.3, 1);
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .has-letter .site-nav {
+    translate: 0 -110%;
+  }
+}
+/* The lowest screens: a phone on its side with the address bar showing */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 350px) {
+  .is-short .pp-about {
+    gap: 12px;
+    padding-block: 28px 26px;
+  }
+  .is-short .pp-about__head {
+    font-size: 74px;
+  }
+  .is-short .pp-about__does li {
+    padding: 7px 10px;
+    font-size: 19px;
+  }
 }

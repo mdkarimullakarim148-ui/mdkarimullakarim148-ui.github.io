@@ -3,6 +3,7 @@ import { openFullscreenPlayer } from '../components/FullscreenPlayer';
 import { group } from '../lib/films';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
+import { isTall } from '../lib/layout';
 
 /**
  * Scene 9: "What do you sell?" A chain of match cuts. One round window stays in the centre; inside
@@ -70,7 +71,7 @@ export function initScene9(): SceneConfig[] {
     scene.classList.add('is-static');
     return [];
   }
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const all = Array.from(scene.querySelectorAll<HTMLElement>('.s9-world'));
   const tl = gsap.timeline();
   const first = 0.1;

@@ -476,3 +476,19 @@ a {
     transform: none !important;
   }
 }
+
+/* Very large screens: the fixed-size labels grow with everything else */
+@media (min-width: 2000px) {
+  body :is(.site-nav__brand, .site-nav__link, .sf-role, .sf-insta, .gz-role, .gz-insta, .s7-watch, .s8-dock) {
+    font-size: 0.82vw;
+  }
+  body :is(.sf-role, .sf-insta, .gz-role, .gz-insta) {
+    height: 2.6vw;
+  }
+  body :is(.s0-role, .sf-line, .gz-line, .scene-2__subtitle, .s8-script ol, .s8-copy p) {
+    font-size: 1.25vw;
+  }
+  body :is(.s0-cta, .guide--intro, .wd-role, .wd-watch, .s6-role) {
+    font-size: 0.95vw;
+  }
+}

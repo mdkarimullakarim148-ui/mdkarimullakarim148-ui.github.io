@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isLight } from '../lib/layout';
 
 /**
  * The paper plane as a real folded model: a keel folded down from the centre crease, two wings
@@ -30,7 +31,7 @@ export interface PlaneModel {
   set(state: PlaneState): void;
 }
 
-const TEX = window.innerWidth < 769 ? 512 : 1024; // paper texture width; phones have less memory
+const TEX = isLight() ? 512 : 1024; // paper texture width; phones have less memory
 const PERSPECTIVE = 1200; // the CSS perspective of .pp-layer
 const KEEL = 0.4; // share of each half of the sheet that folds down into the keel
 const HALF = 0.34; // half the width of the folded plane, in plane lengths

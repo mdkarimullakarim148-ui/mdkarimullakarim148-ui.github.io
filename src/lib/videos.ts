@@ -1,3 +1,5 @@
+import { isLight } from './layout';
+
 /**
  * Plays only the few videos that are really visible, largest first.
  *
@@ -5,7 +7,7 @@
  * video as on screen. This checks visibility, size and (in the carousel) which way it faces.
  */
 export function initVideos(): void {
-  const limit = window.matchMedia('(max-width: 768px)').matches ? 3 : 7;
+  const limit = isLight() ? 3 : 7;
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.lazy-video'));
   let warmed = false;
 

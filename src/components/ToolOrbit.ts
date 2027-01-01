@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { getLenis } from '../lib/scroll';
+import { isTall } from '../lib/layout';
 
 /**
  * The tools orbit Karimulla on two glowing rings, like the ten rings around Shang-Chi.
@@ -77,7 +78,7 @@ export function initToolOrbit(scene: HTMLElement, me: HTMLElement): void {
   measure();
   window.addEventListener('resize', measure);
   const radius = (r: Ring) => {
-    const narrow = window.innerWidth < 769;
+    const narrow = isTall();
     return Math.min(photoW * r.rx, window.innerWidth * (narrow ? 0.43 : 0.36));
   };
 

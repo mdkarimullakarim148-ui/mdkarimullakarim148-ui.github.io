@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { createPhone } from '../components/Phone';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
+import { isTall } from '../lib/layout';
 
 /**
  * FOMO Icepops: talking-head ads for an ice pop brand. Every phone is an ice pop on a wooden stick;
@@ -64,7 +65,7 @@ export function initSceneFomo(): SceneConfig[] {
     return [];
   }
   const $ = (s: string) => scene.querySelector<HTMLElement>(s)!;
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const pops = Array.from(scene.querySelectorAll<HTMLElement>('.sf-pop'));
   // Degrees between two pops: just enough that neighbours never touch, with a small gap, measured
   // where they are closest (the bottom of the phones, nearest the hand)

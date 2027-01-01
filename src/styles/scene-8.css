@@ -144,7 +144,7 @@
 }
 .s8-hook {
   margin: 0;
-  font: 400 clamp(32px, 3.7vw, 60px) / 1.04 var(--f-serif);
+  font: 400 clamp(32px, 3.7vw, 76px) / 1.04 var(--f-serif);
   letter-spacing: -0.02em;
 }
 .s8-script ol {
@@ -293,7 +293,7 @@
     scale: 1.07;
   }
 }
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .scene-8 {
     --fh: min(56lvh, 138vw);
     --ox: 50%;
@@ -307,7 +307,7 @@
   .s8-claim {
     top: 57%;
     padding: 0 12vw;
-    font-size: 9.4vw;
+    font-size: min(9.4vw, 6lvh);
     text-wrap: balance;
   }
   .s8-copy {
@@ -319,11 +319,12 @@
     text-align: center;
   }
   .s8-copy h2 {
-    font-size: 13vw;
+    font-size: min(13vw, 7.4lvh);
   }
   .s8-copy p {
     margin: 0.5em auto 0;
-    font-size: 16px;
+    font-size: clamp(16px, 2.6vw, 27px);
+    text-wrap: balance;
   }
   .s8-post {
     top: 4%;
@@ -335,7 +336,8 @@
     padding: 7vw;
   }
   .s8-hook {
-    font-size: 9.6vw;
+    font-size: min(9.6vw, 5.6lvh);
+    text-wrap: balance;
   }
   .s8-knob {
     top: calc(31lvh + var(--fh) * 0.8 - 34px);
@@ -346,7 +348,8 @@
   .s8-dock {
     width: 92vw;
     margin-left: -46vw;
-    font-size: 13.5px;
+    font-size: clamp(13.5px, 2vw, 20px);
+    white-space: nowrap;
   }
   .s8-wall {
     /* Starts under the menu, which the heading used to run into */
@@ -384,4 +387,47 @@
 .is-static .s8-row {
   flex-wrap: wrap;
   width: auto;
+}
+
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .s8-logo {
+    width: min(58vw, 92lvh);
+  }
+  .s8-copy p {
+    font-size: 16px;
+  }
+  .s8-script {
+    padding: 20px 22px;
+    border-radius: 24px;
+  }
+  .s8-hook {
+    font-size: clamp(23px, 3.2vw, 30px);
+  }
+  .s8-script ol {
+    margin-top: 0.8em;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .s8-dock {
+    width: 62vw;
+    margin-left: -31vw;
+    font-size: 14px;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
+  .s8-copy h2 {
+    font-size: 6.6vw;
+  }
+}
+@media (max-width: 800px) and (min-aspect-ratio: 1001/1000) {
+  .s8-copy p {
+    max-width: 24em;
+    font-size: 15px;
+    text-wrap: balance;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-width: 800px) {
+  .s8-count {
+    font-size: min(6vw, 14lvh);
+  }
 }

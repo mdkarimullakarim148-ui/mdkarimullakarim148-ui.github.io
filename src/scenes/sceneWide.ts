@@ -3,6 +3,7 @@ import { openFullscreenPlayer } from '../components/FullscreenPlayer';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
 import { lastPhone } from './scene6';
+import { isLight, isTall } from '../lib/layout';
 
 /**
  * The wide film. The last phone of the real-estate road turns on its side, the drone film starts
@@ -15,7 +16,7 @@ const RATIO = 16 / 9;
 const PLAY_FROM = 0.17;
 
 export function renderSceneWide(container: HTMLElement): void {
-  const phone = window.matchMedia('(max-width: 768px)').matches;
+  const phone = isLight();
   container.insertAdjacentHTML(
     'beforeend',
     `
@@ -54,7 +55,7 @@ export function initSceneWide(): SceneConfig[] {
   // Laid out at its largest and scaled down before that, so it is sharp when it fills the screen
   const sw = scene.offsetWidth;
   const sh = scene.offsetHeight;
-  const covers = sw / sh > 1.4;
+  const covers = !isTall();
   const W = covers ? Math.max(sw, sh * RATIO) : sw;
   const H = W / RATIO;
   const edge = W * 0.02;

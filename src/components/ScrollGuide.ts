@@ -14,7 +14,7 @@ export function initScrollGuide(nav: HTMLElement): void {
       <i class="guide__${touch ? 'swipe' : 'mouse'}" aria-hidden="true"></i>${touch ? 'Swipe up' : 'Scroll'} to explore
     </button>
     <button type="button" class="guide guide--next glass" aria-label="${touch ? 'Swipe up' : 'Scroll'} to explore, or press to go to the next part">
-      <span>${touch ? 'Swipe up' : 'Scroll'} to explore</span>
+      <span>${touch ? 'Swipe up' : 'Scroll to explore'}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
     </button>`
   );

@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
+import { isTall } from '../lib/layout';
 
 const WHATSAPP = 'https://wa.me/919391244976';
 /** Opens a WhatsApp chat with the message already typed; the visitor only presses send */
@@ -143,7 +144,7 @@ export function initSceneBook(): SceneConfig[] {
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const narrow = vw < 769;
+  const narrow = isTall();
   const W = block.offsetWidth;
   const H = block.offsetHeight;
   const T = parseFloat(getComputedStyle(scene).getPropertyValue('--t'));
@@ -372,7 +373,7 @@ export function initSceneBook(): SceneConfig[] {
   let phone: import('../components/Telephone').Telephone | null = null;
   let loading = false;
   const phoneLayout = () =>
-    window.innerWidth < 769
+    isTall()
       ? { x: 0.77, y: 0.11, size: 0.25 }
       : // A squarer screen (a tablet on its side) leaves less room between the book and the telephone
         { x: window.innerWidth / window.innerHeight < 1.5 ? 0.865 : 0.83, y: 0.2, size: 0.42 };
@@ -460,7 +461,7 @@ export function initSceneBook(): SceneConfig[] {
 
   // Pull back, book to the left (on phones: book down, telephone above)
   const pulled = (() => {
-    const s2 = sEnd * (narrow ? 0.88 : 0.7);
+    const s2 = sEnd * (narrow ? 1 : vw / vh > 1.7 ? 0.8 : 0.7);
     const rx = narrow ? 16 : 22;
     const fyEnd = 0.5 * H + (narrow ? 0.02 : 0.035) * H;
     return {

@@ -152,7 +152,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .scene-6 {
     --ph: min(56lvh, 122vw);
   }
@@ -160,11 +160,11 @@
     top: 11%;
   }
   .s6-title__big {
-    font-size: 21vw;
+    font-size: min(21vw, 12.6lvh);
   }
   .s6-title__small {
     margin: -0.45em 0 0 1.6em;
-    font-size: 15vw;
+    font-size: min(15vw, 9lvh);
   }
 }
 
@@ -202,7 +202,7 @@
 }
 
 /* Narrow screens: the phones pass close to the title, so the logo sits lower and smaller */
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .s6-badge {
     top: 8%;
     width: 30%;
@@ -212,5 +212,19 @@
   }
   .s6-badge--right {
     right: -9%;
+  }
+}
+
+/* A phone on its side: the line sits under the phones, not across them */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .s6-role {
+    bottom: 1.6lvh;
+    padding: 0.5em 0;
+    font-size: 14px;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-width: 800px) {
+  .s6-title__big {
+    font-size: min(12.4vw, 31lvh);
   }
 }

@@ -99,7 +99,7 @@
 .s10-title > span {
   display: block;
 }
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .s10-wall {
     --cols: 8;
     --gap: 1vw;

@@ -181,7 +181,7 @@ button.gz-poster {
   outline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .scene-gz {
     --h: 38lvh;
   }
@@ -193,10 +193,12 @@ button.gz-poster {
     gap: 10px;
   }
   .gz-logo {
-    width: 84vw;
+    width: min(84vw, 66lvh);
   }
   .gz-line {
-    font-size: 14px;
+    max-width: 74vw;
+    font-size: clamp(14px, 2.3vw, 22px);
+    text-wrap: balance;
   }
   .gz-track {
     left: 8vw;
@@ -212,8 +214,8 @@ button.gz-poster {
   }
   .gz-role,
   .gz-insta {
-    height: 40px;
-    font-size: 13px;
+    height: clamp(40px, 5.4vw, 52px);
+    font-size: clamp(13px, 1.9vw, 18px);
   }
 }
 
@@ -222,4 +224,24 @@ button.gz-poster {
   right: 0;
   overflow-x: auto;
   padding: 0 5vw 0 0;
+}
+
+/* A phone on its side: the name clears the menu, the posters clear the buttons */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .scene-gz {
+    --h: 44lvh;
+  }
+  .gz-head {
+    top: 14.5lvh;
+  }
+  .gz-logo {
+    width: min(36vw, 56lvh);
+  }
+  .gz-role,
+  .gz-insta,
+  .sf-role,
+  .sf-insta {
+    height: 38px;
+    font-size: 14px;
+  }
 }

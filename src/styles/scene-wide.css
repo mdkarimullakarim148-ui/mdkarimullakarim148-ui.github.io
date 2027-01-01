@@ -74,21 +74,26 @@
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
+  /* Stands on the top edge of the film, which is as wide as the screen and centred */
   .wd-head {
-    top: 15lvh;
+    top: auto;
+    bottom: calc(50lvh + 28.125vw + 2.4vw + 1.2lvh);
   }
   .wd-head__big {
-    font-size: 16.5vw;
+    font-size: min(16.5vw, 8.4lvh);
   }
   .wd-head__small {
-    font-size: 10.5vw;
+    font-size: min(10.5vw, 5.4lvh);
   }
   .wd-foot {
     left: 16px;
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+  .wd-foot > * {
+    font-size: clamp(14px, 1.9vw, 19px);
   }
 }
 

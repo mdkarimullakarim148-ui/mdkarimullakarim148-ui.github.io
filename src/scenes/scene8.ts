@@ -3,6 +3,7 @@ import { openDesignViewer } from '../components/DesignViewer';
 import { openFullscreenPlayer } from '../components/FullscreenPlayer';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
+import { isLight, isTall } from '../lib/layout';
 
 /**
  * Scene 8: Ralla, a water purifier brand. Water rises over the last scene, then one film is made in
@@ -56,7 +57,7 @@ const video = (id: string, extra = '') =>
    </video>`;
 
 export function renderScene8(container: HTMLElement): void {
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const rows = mobile ? 3 : 2;
   const perRow = Math.ceil(FILMS.length / rows);
   const wall = Array.from({ length: rows }, (_, r) => {
@@ -64,7 +65,7 @@ export function renderScene8(container: HTMLElement): void {
     return `<div class="s8-row">${films
       .map(([id, label], i) => {
         // A few play; the rest are stills, so the wall stays light
-        const media = !mobile && i % 3 === (r ? 1 : 0) ? video(id) : `<img src="/media/${id}.jpg" alt="" loading="lazy" />`;
+        const media = !isLight() && i % 3 === (r ? 1 : 0) ? video(id) : `<img src="/media/${id}.jpg" alt="" loading="lazy" />`;
         return `<button type="button" class="s8-film" data-film="${id}" data-label="Ralla, ${label}" aria-label="Play Ralla, ${label}">${media}</button>`;
       })
       .join('')}</div>`;
@@ -136,7 +137,7 @@ export function initScene8(): SceneConfig[] {
   }
   const $ = (s: string) => scene.querySelector<HTMLElement>(s)!;
   const $$ = (s: string) => Array.from(scene.querySelectorAll<HTMLElement>(s));
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const tl = gsap.timeline();
   const show = (el: gsap.TweenTarget, from: number, to: number) => {
     tl.set(el, { visibility: 'visible' }, from).set(el, { visibility: 'hidden' }, to);

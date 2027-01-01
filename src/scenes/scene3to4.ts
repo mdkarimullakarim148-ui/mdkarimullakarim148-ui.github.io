@@ -3,6 +3,7 @@ import { createPhone } from '../components/Phone';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
 import { LAST_FILM } from './scene6';
+import { isTall } from '../lib/layout';
 
 /**
  * "i create …": one slide, three words. "i create" stays while the big word changes
@@ -77,7 +78,7 @@ export function initScenes3To4(): SceneConfig[] {
     return [];
   }
   const $ = (s: string) => scene.querySelector<HTMLElement>(s)!;
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const slots = Array.from(scene.querySelectorAll<HTMLElement>('.s3-slot'));
   // phones[k][c]: slot k (left, middle, right), chapter c
   const phones = slots.map((s) => Array.from(s.querySelectorAll<HTMLElement>(':scope > .phone-wrap')));

@@ -3,6 +3,7 @@ import { onStage, timeOf } from '../lib/scroll';
 import { ABOUT_HOLD } from '../scenes/scene0to2';
 import { createWordReveal } from '../lib/wordReveal';
 import { bookAt, callAt } from '../scenes/sceneBook';
+import { isShort, isTall } from '../lib/layout';
 
 /**
  * A paper plane that flies through the whole site with the scroll. On the "Hi, I am Karimulla"
@@ -49,13 +50,14 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
 export function initPaperPlane(): void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const narrow = window.innerWidth < 769;
+  const narrow = isTall();
+  const short = isShort(); // a phone on its side gets a lower sheet with larger text
   const SW = narrow ? 600 : 1000;
-  const SH = narrow ? 940 : 640;
+  const SH = narrow ? 940 : short ? 520 : 640;
 
   document.querySelector('.scene-stage')!.insertAdjacentHTML(
     'afterend',
-    `<div class="pp-layer${narrow ? ' is-narrow' : ''}" aria-hidden="false" style="--sw:${SW}px;--sh:${SH}px">
+    `<div class="pp-layer${narrow ? ' is-narrow' : short ? ' is-short' : ''}" aria-hidden="false" style="--sw:${SW}px;--sh:${SH}px">
       <canvas class="pp-trail" aria-hidden="true"></canvas>
       <div class="pp">
         <div class="pp-shadow"><i></i></div>
@@ -152,7 +154,7 @@ export function initPaperPlane(): void {
     ['scene-fomo', [0.2, 0.82], narrow ? away : { ...right, x: 94, y: 31 }], // between the headline and the ice pops
     ['scene-gz', [0.2, 0.85], { ...right, x: narrow ? 88 : 93, y: narrow ? 26 : 12 }], // above the noticeboard
     ['scene-8', [0.2, 0.58], { ...left, x: 9, y: 74 }], // under the words; gone before the wall of films
-    ['scene-9', [0.2, 0.85], { ...left, x: narrow ? 12 : 8, y: narrow ? 84 : 78 }], // under the side cards
+    ['scene-9', [0.2, 0.85], { ...left, x: narrow ? 10 : 8, y: narrow ? 80 : 78 }], // under the side cards
   ];
   // In and out by the corner on its own side; it only changes sides above the screen. Neighbouring
   // scenes overlap, so the way across is timed from one rest to the next, not inside either scene.
@@ -300,7 +302,7 @@ export function initPaperPlane(): void {
     const open = smooth(clamp01(u / 0.45)); // wings come down flat
     const m = smooth(clamp01((u - 0.3) / 0.7)); // triangle becomes the full sheet
     const d = D * (1 - open);
-    const S = Math.min((narrow ? 0.92 : 0.86) * window.innerWidth / SW, (narrow ? 0.78 : 0.8) * window.innerHeight / SH);
+    const S = Math.min((narrow ? 0.92 : short ? 0.94 : 0.86) * window.innerWidth / SW, (narrow ? 0.78 : short ? 0.92 : 0.8) * window.innerHeight / SH);
     const L = LENGTH * f.k;
     const sy = lerp(L / SH, S, m);
     const sx = lerp(L / (2.3 * SW * Math.cos((D * Math.PI) / 180)), S, m);
@@ -319,6 +321,7 @@ export function initPaperPlane(): void {
     creases.style.opacity = String(m);
     sheet.style.opacity = String(m > 0.98 ? 1 : 0);
     content.progress(f.c);
+    document.body.classList.toggle('has-letter', !reduced && m > 0.5);
 
     const is3d = model !== null && m < 0.98;
     layer.classList.toggle('is-3d', is3d);

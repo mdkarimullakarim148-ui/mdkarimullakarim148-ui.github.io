@@ -107,7 +107,7 @@
   0%, 100% { transform: translate(3px, 3px); }
   50% { transform: translate(-3px, -3px); }
 }
-@media (max-width: 768px) {
+@media (max-aspect-ratio: 1/1) {
   .guide--next {
     right: 12px;
     bottom: 12svh;
@@ -122,4 +122,32 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Very small phones and phones on their side: only the arrow after the first screen, so it never
+   covers the words next to it. Its name is still there for screen readers. */
+@media (max-width: 350px), (min-aspect-ratio: 1001/1000) and (max-height: 560px) {
+  .guide--next {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+}
+@media (min-width: 2000px) {
+  .guide--next {
+    height: 2.6vw;
+    font-size: 0.82vw;
+  }
+  .guide--next svg {
+    width: 1.1vw;
+  }
+}
+/* A little colour in the glass, so the words read over films too */
+.guide--next {
+  background-color: rgba(6, 18, 46, 0.3);
+}
+.site-nav.is-dark ~ .guide--next {
+  background-color: rgba(255, 255, 255, 0.72);
 }

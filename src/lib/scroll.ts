@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { isTall } from './layout';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -163,7 +164,7 @@ export function buildStage(configs: SceneConfig[], onNav: (isDark: boolean) => v
   const track = document.querySelector<HTMLElement>('.scroll-track')!;
   // Scenes are authored long; the page scrolls them 40% shorter (half on phones, where a swipe
   // travels further) so nobody has to scroll for ages to reach the next film
-  const lengthScale = window.matchMedia('(max-width: 768px)').matches ? 0.5 : 0.6;
+  const lengthScale = isTall() ? 0.5 : 0.6;
   const master = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
 
   scenes.length = 0;

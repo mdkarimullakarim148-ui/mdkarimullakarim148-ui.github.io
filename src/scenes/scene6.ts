@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { createPhone } from '../components/Phone';
 import type { SceneConfig } from '../lib/scroll';
 import { createWordReveal } from '../lib/wordReveal';
+import { isTall } from '../lib/layout';
 
 /**
  * Scene 6: real estate. The phone from scene 5 flies away down the road of a land layout plan.
@@ -93,7 +94,7 @@ export function initScene6(): SceneConfig[] {
     return [];
   }
   const $ = (s: string) => scene.querySelector<HTMLElement>(s)!;
-  const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const mobile = isTall();
   const world = scene.querySelector<HTMLElement>('.s6-view--phones .s6-world')!;
   const plan = $('.s6-plan');
   const slots = Array.from(scene.querySelectorAll<HTMLElement>('.s6-slot'));
